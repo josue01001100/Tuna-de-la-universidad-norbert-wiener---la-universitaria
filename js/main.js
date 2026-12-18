@@ -180,6 +180,10 @@ async function cargarCancion(nombreArchivo) {
     
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
+    requestAnimationFrame(() => {
+      ajustarEscalaCancionMovil();
+    });
+
   } catch(error) {
     console.error("Error al cargar la canción:", error);
   }
