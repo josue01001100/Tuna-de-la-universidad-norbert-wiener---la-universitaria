@@ -159,6 +159,43 @@ async function cargarIndiceCanciones() {
   }
 }
 
+function ajustarEscalaCancionMovil() {
+  const pages = document.querySelectorAll('#contenedor-cancionero .song-page');
+  if (!pages.length) return;
+
+  const esMovil = window.innerWidth <= 768;
+
+  pages.forEach((page) => {
+    if (!page.dataset.desktopFontSize) {
+      page.dataset.desktopFontSize = page.style.fontSize || '';
+    }
+
+    if (!esMovil) {
+      page.style.fontSize = page.dataset.desktopFontSize;
+      return;
+    }
+
+    const basePx = 15;
+    page.style.fontSize = `${basePx}px`;
+
+    const lines = page.querySelectorAll('.song-line');
+    const availableWidth = page.clientWidth - 4;
+    if (availableWidth <= 0 || !lines.length) return;
+
+    let minRatio = 1;
+    lines.forEach((line) => {
+      const lineWidth = line.scrollWidth;
+      if (lineWidth > availableWidth) {
+        const ratio = availableWidth / lineWidth;
+        if (ratio < minRatio) minRatio = ratio;
+      }
+    });
+
+    const finalPx = Math.max(8, Math.floor(basePx * minRatio * 0.97));
+    page.style.fontSize = `${finalPx}px`;
+  });
+}
+
 // 2. Cargar una canción individual y agregar un botón para volver atrás
 async function cargarCancion(nombreArchivo) {
   const container = document.getElementById('contenedor-cancionero');
@@ -1120,6 +1157,7 @@ window.switchTab = switchTab;
 window.filterSongs = filterSongs;
 window.cargarCancion = cargarCancion;
 window.cargarIndiceCanciones = cargarIndiceCanciones;
+window.ajustarEscalaCancionMovil = ajustarEscalaCancionMovil;
 window.solicitarAccesoAdmin = solicitarAccesoAdmin;
 window.cargarCancionParaEditar = cargarCancionParaEditar;
 window.actualizarVistaPrevia = actualizarVistaPrevia;
@@ -1134,9 +1172,14 @@ window.agregarAcordeALaLista = agregarAcordeALaLista;
 window.eliminarAcordeDeBiblioteca = eliminarAcordeDeBiblioteca;
 window.exportarBibliotecaCompletaJS = exportarBibliotecaCompletaJS;
 window.mostrarAcordeModal = mostrarAcordeModal;
-window.cerrarModalAcorde = cerrarModalAcorde; 
+window.cerrarModalAcorde = cerrarModalAcorde;
 
 window.cerrarModalAcorde = function() {
   const modal = document.getElementById('chordModal');
   if (modal) modal.style.display = 'none';
 };
+
+window.addEventListener('resize', ajustarEscalaCancionMovil);
+window.addEventListener('orientationchange', () => {
+  setTimeout(ajustarEscalaCancionMovil, 150);
+});
