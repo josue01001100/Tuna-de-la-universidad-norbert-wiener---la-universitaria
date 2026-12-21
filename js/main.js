@@ -360,11 +360,18 @@ function escaparHtml(valor) {
     .replace(/'/g, '&#39;');
 }
 
+function normalizarRutaRelativa(ruta) {
+  const limpia = String(ruta || '').trim().replace(/\\/g, '/');
+  if (!limpia) return '';
+  if (/^(https?:)?\/\//i.test(limpia)) return limpia;
+  return limpia.startsWith('./') ? limpia : `./${limpia.replace(/^\/+/, '')}`;
+}
+
 function obtenerThumbGaleria(item) {
   if (item && typeof item.thumb === 'string' && item.thumb.trim()) {
-    return item.thumb.trim();
+    return normalizarRutaRelativa(item.thumb);
   }
-  const src = String(item?.src || '');
+  const src = normalizarRutaRelativa(item?.src);
   const match = src.match(/^\.\/galeria\/fotos\/(.+)$/i);
   if (!match) return src;
   const nombre = match[1];
@@ -398,9 +405,20 @@ function compararItemsGaleria(a, b) {
 
 function manejarErrorThumb(imgEl) {
   const fullSrc = imgEl?.dataset?.full;
-  if (fullSrc && imgEl.src !== fullSrc) {
-    imgEl.onerror = null;
+  if (fullSrc && imgEl.dataset.fallbackTried !== '1') {
+    imgEl.dataset.fallbackTried = '1';
     imgEl.src = fullSrc;
+    return;
+  }
+  const card = imgEl?.closest('.timeline-photo-card');
+  if (card) {
+    card.style.display = 'none';
+    const grupo = card.closest('.timeline-group');
+    if (grupo) {
+      const visibles = Array.from(grupo.querySelectorAll('.timeline-photo-card'))
+        .filter(el => el.style.display !== 'none');
+      if (visibles.length === 0) grupo.style.display = 'none';
+    }
   }
 }
 
@@ -413,8 +431,17 @@ async function cargarGaleriaPublica() {
     if (!resp.ok) throw new Error('No se pudo cargar galeria-publica.json');
     const data = await resp.json();
 
+    const vistos = new Set();
     galeriaItems = (Array.isArray(data) ? data : [])
+      .filter(item => item && item.src && String(item.src).trim() !== '')
       .filter(item => item.epoca !== 'ascensos' && item.tipo !== 'ascenso')
+      .map(item => ({ ...item, src: normalizarRutaRelativa(item.src) }))
+      .filter(item => {
+        const clave = item.src.toLowerCase();
+        if (vistos.has(clave)) return false;
+        vistos.add(clave);
+        return true;
+      })
       .sort(compararItemsGaleria);
 
     renderizarFiltrosGaleria();
