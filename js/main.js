@@ -943,6 +943,9 @@ document.addEventListener('DOMContentLoaded', () => {
   if (typeof loadQuiz === 'function') {
     loadQuiz();
   }
+  if (document.getElementById('interactiveFretboard')) {
+    dibujarDiapasonInteractivo(1);
+  }
   requestAnimationFrame(() => ajustarEscalaCancionMovil());
 });
 
@@ -953,12 +956,6 @@ document.addEventListener('DOMContentLoaded', () => {
 let bibliotecaAcordesAdmin = {};
 let puntosActualesBuilder = [];
 let trasteSeleccionadoGlobal = 1;
-
-document.addEventListener('DOMContentLoaded', function() {
-  if (document.getElementById('interactiveFretboard')) {
-    dibujarDiapasonInteractivo(1);
-  }
-});
 
 function inicializarCreadorAcordes() {
   const container = document.getElementById('interactiveFretboard');
@@ -1218,13 +1215,7 @@ window.exportarBibliotecaCompletaJS = exportarBibliotecaCompletaJS;
 window.mostrarAcordeModal = mostrarAcordeModal;
 window.cerrarModalAcorde = cerrarModalAcorde;
 
-window.cerrarModalAcorde = function() {
-  const modal = document.getElementById('chordModal');
-  if (modal) modal.style.display = 'none';
-};
-
 window.addEventListener('resize', ajustarEscalaCancionMovil);
 window.addEventListener('orientationchange', () => {
   setTimeout(ajustarEscalaCancionMovil, 150);
 });
-```[cite: 13]
