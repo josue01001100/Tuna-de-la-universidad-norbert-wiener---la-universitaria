@@ -1,0 +1,46 @@
+name: Generar miniaturas de galería
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'galeria/fotos/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  thumbs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar ImageMagick
+        run: sudo apt-get update && sudo apt-get install -y imagemagick
+
+      - name: Generar miniaturas en galeria/thumbs
+        run: |
+          mkdir -p galeria/thumbs
+          shopt -s nullglob nocaseglob
+          for img in galeria/fotos/*.{jpg,jpeg,png,webp}; do
+            base="$(basename "${img%.*}")"
+            out="galeria/thumbs/${base}.jpg"
+            if [ ! -f "$out" ]; then
+              if command -v magick >/dev/null 2>&1; then
+                magick "$img" -auto-orient -resize "640x640>" -strip -quality 78 "$out"
+              else
+                convert "$img" -auto-orient -resize "640x640>" -strip -quality 78 "$out"
+              fi
+            fi
+          done
+
+      - name: Commit automático de miniaturas
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add galeria/thumbs
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: generar miniaturas de galería [skip ci]"
+            git push
+          fi
