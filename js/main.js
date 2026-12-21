@@ -78,6 +78,11 @@ function switchTab(tabId) {
     // Inicializar el creador si entran a admin
     if (tabId === 'admin') {
         inicializarCreadorAcordes();
+        requestAnimationFrame(() => ajustarEscalaCancionMovil());
+    }
+
+    if (tabId === 'cancionero') {
+        requestAnimationFrame(() => ajustarEscalaCancionMovil());
     }
 
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -94,13 +99,10 @@ function filterSongs() {
   
   if (botonesCanciones.length > 0) {
     botonesCanciones.forEach(btn => {
-      // Lee el atributo oculto con toda la metadata de búsqueda
       const datosBusqueda = btn.getAttribute('data-search') || '';
-      // Si el filtro coincide con el título, tipo o compás, lo muestra; si no, lo oculta
       btn.style.display = datosBusqueda.includes(filter) ? 'flex' : 'none';
     });
   } else {
-    // Soporte por si se está filtrando dentro de una canción abierta
     const songs = document.querySelectorAll('.song-accordion');
     songs.forEach(song => {
       const title = song.querySelector('.song-title').textContent.toLowerCase();
@@ -108,6 +110,7 @@ function filterSongs() {
     });
   }
 }
+
 // 1. Cargar la lista desde el indice.json incluyendo género y compás
 async function cargarIndiceCanciones() {
   const container = document.getElementById('contenedor-cancionero');
@@ -122,7 +125,6 @@ async function cargarIndiceCanciones() {
     let htmlLista = '<div style="display: flex; flex-direction: column; gap: 12px; margin-top: 15px;">';
     
     listaCanciones.forEach(song => {
-      // Guardamos el título, tipo y compás en minúsculas en atributos data- para facilitar la búsqueda total
       const textoBusqueda = `${song.titulo} ${song.tipo || ''} ${song.compas || ''}`.toLowerCase();
       
       htmlLista += `
@@ -159,40 +161,95 @@ async function cargarIndiceCanciones() {
   }
 }
 
+function parseFontSizeToPx(valor, fallbackPx = 14) {
+  if (!valor) return fallbackPx;
+  const str = String(valor).trim();
+  const num = parseFloat(str);
+  if (Number.isNaN(num)) return fallbackPx;
+  if (str.endsWith('px')) return num;
+  if (str.endsWith('rem')) {
+    const rootPx = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    return num * rootPx;
+  }
+  return num;
+}
+
+// Escala proporcionalmente CUALQUIER canción (dinámica, estática o vista previa) en PC y móvil
 function ajustarEscalaCancionMovil() {
-  const pages = document.querySelectorAll('#contenedor-cancionero .song-page');
+  const pages = document.querySelectorAll(
+    '#contenedor-cancionero .song-page, #cancionero .song-page, #livePreviewContainer .song-page'
+  );
   if (!pages.length) return;
 
   const esMovil = window.innerWidth <= 768;
+  const esLandscapeMovil = window.innerWidth <= 960 && window.matchMedia('(orientation: landscape)').matches;
+  const containerCols = (page) => {
+    const match = page.closest('.song-chords-container')?.className.match(/cols-(\d)/);
+    return match ? parseInt(match[1], 10) : 1;
+  };
 
   pages.forEach((page) => {
     if (!page.dataset.desktopFontSize) {
-      page.dataset.desktopFontSize = page.style.fontSize || '';
+      page.dataset.desktopFontSize = page.style.fontSize || '0.88rem';
     }
 
-    if (!esMovil) {
-      page.style.fontSize = page.dataset.desktopFontSize;
+    const baseDesktopPx = parseFontSizeToPx(page.dataset.desktopFontSize, 14);
+    const cols = containerCols(page);
+    const lines = Array.from(page.querySelectorAll('.song-line'));
+    const availableWidth = page.clientWidth - 8;
+
+    // Restablece variable base para CSS clamp()
+    page.style.setProperty('--base-font', `${baseDesktopPx}px`);
+
+    if (!esMovil && !esLandscapeMovil) {
+      let desktopPx = baseDesktopPx;
+      if (window.innerWidth >= 992 && cols >= 4 && lines.length > 12) {
+        desktopPx = Math.min(desktopPx, 12.5);
+      }
+      page.style.fontSize = `${desktopPx}px`;
+
+      if (availableWidth > 0 && lines.length) {
+        let maxRatio = 1;
+        lines.forEach((line) => {
+          const prevWhiteSpace = line.style.whiteSpace;
+          line.style.whiteSpace = 'nowrap';
+          const lineWidth = line.scrollWidth;
+          line.style.whiteSpace = prevWhiteSpace;
+          if (lineWidth > availableWidth) {
+            maxRatio = Math.max(maxRatio, lineWidth / availableWidth);
+          }
+        });
+        if (maxRatio > 1) {
+          page.style.fontSize = `${Math.max(9.5, +(desktopPx / maxRatio * 0.98).toFixed(2))}px`;
+        }
+      }
       return;
     }
 
-    const basePx = 15;
-    page.style.fontSize = `${basePx}px`;
+    // En móvil (vertical u horizontal): parte del tamaño pensado para PC y ajusta al ancho real
+    const factorInicial = esLandscapeMovil ? 0.78 : 1.05;
+    let candidatePx = Math.max(11, baseDesktopPx * factorInicial);
+    page.style.fontSize = `${candidatePx}px`;
 
-    const lines = page.querySelectorAll('.song-line');
-    const availableWidth = page.clientWidth - 4;
-    if (availableWidth <= 0 || !lines.length) return;
+    if (availableWidth > 0 && lines.length) {
+      let minRatio = 1;
+      lines.forEach((line) => {
+        const prevWhiteSpace = line.style.whiteSpace;
+        line.style.whiteSpace = 'nowrap';
+        const lineWidth = line.scrollWidth;
+        line.style.whiteSpace = prevWhiteSpace;
+        if (lineWidth > availableWidth) {
+          const ratio = availableWidth / lineWidth;
+          if (ratio < minRatio) minRatio = ratio;
+        }
+      });
 
-    let minRatio = 1;
-    lines.forEach((line) => {
-      const lineWidth = line.scrollWidth;
-      if (lineWidth > availableWidth) {
-        const ratio = availableWidth / lineWidth;
-        if (ratio < minRatio) minRatio = ratio;
-      }
-    });
-
-    const finalPx = Math.max(8, Math.floor(basePx * minRatio * 0.97));
-    page.style.fontSize = `${finalPx}px`;
+      candidatePx = candidatePx * minRatio * 0.96;
+      const minFloor = esLandscapeMovil ? 9 : 10.5;
+      const maxCeiling = esLandscapeMovil ? 15 : 19;
+      const finalPx = Math.max(minFloor, Math.min(maxCeiling, +candidatePx.toFixed(2)));
+      page.style.fontSize = `${finalPx}px`;
+    }
   });
 }
 
@@ -207,7 +264,6 @@ async function cargarCancion(nombreArchivo) {
     
     const contenidoHtml = await respuesta.text();
     
-    // Mostramos la canción y un botón superior para regresar al índice
     container.innerHTML = `
       <button onclick="cargarIndiceCanciones()" style="margin-bottom: 15px; padding: 8px 15px; background: #c0392b; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">
         ⬅ Volver a la lista de canciones
@@ -225,6 +281,7 @@ async function cargarCancion(nombreArchivo) {
     console.error("Error al cargar la canción:", error);
   }
 }
+
 // Renderizar Tarjetas ROA
 function renderROACards() {
   const container = document.getElementById('roaCardsContainer');
@@ -313,7 +370,6 @@ function getWrongOptions(correctVal, keyType) {
 function generateQuestions() {
   questions = [];
   
-  // 1. Historia y Fundación
   questions.push({
     question: `¿En qué fecha exacta se formó la Tuna de la ${datosFundacion.universidad}?`,
     options: ["15 de marzo del 2015", "1 de abril del 2015", "15 de mayo del 2016", "20 de enero del 2014"],
@@ -331,7 +387,6 @@ function generateQuestions() {
     correct: 1
   });
 
-  // 2. Decálogo del Pardillo
   decalogoData.puntos.forEach(p => {
     let distractoresPunto = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"].filter(n => n !== p.num.toString());
     shuffleArray(distractoresPunto);
@@ -373,7 +428,6 @@ function generateQuestions() {
     correct: 0
   });
 
-  // 3. Preguntas dinámicas del ROA
   roaData.forEach(tuno => {
     let qMote = getWrongOptions(tuno.mote, 'mote');
     questions.push({
@@ -516,10 +570,13 @@ function parsearTextoACancioneroHTML(texto, fontSize) {
   const bloquesColumnas = texto.split('[SALTO]');
   let htmlPaginas = '';
   const tamañoAplicado = fontSize && fontSize.trim() !== '' ? fontSize.trim() : '0.88rem';
+  const colsSelect = document.getElementById('adminColumns');
+  const numCols = colsSelect ? parseInt(colsSelect.value, 10) : Math.min(Math.max(bloquesColumnas.length, 1), 4);
+  const colsClass = `cols-${Math.min(Math.max(numCols || bloquesColumnas.length || 1, 1), 5)}`;
 
   bloquesColumnas.forEach((bloque) => {
     const lineas = bloque.split('\n');
-    let htmlPaginaActual = `<div class="song-page" style="font-size: ${tamañoAplicado};">`;
+    let htmlPaginaActual = `<div class="song-page" style="font-size: ${tamañoAplicado};" data-desktop-font-size="${tamañoAplicado}">`;
 
     lineas.forEach(linea => {
       const lineaLimpia = linea.trim();
@@ -554,7 +611,7 @@ function parsearTextoACancioneroHTML(texto, fontSize) {
     htmlPaginas += htmlPaginaActual;
   });
 
-  return `<div class="song-chords-container multi-page">${htmlPaginas}</div>`;
+  return `<div class="song-chords-container multi-page ${colsClass}">${htmlPaginas}</div>`;
 }
 
 // Convierte HTML de vuelta a [Acorde] y [SALTO] para edición
@@ -663,8 +720,9 @@ function cargarCancionParaEditar() {
 
     const chordsContainer = cancionAcc.querySelector('.song-chords-container');
     const primeraPag = chordsContainer ? chordsContainer.querySelector('.song-page, .song-column') : null;
-    if (primeraPag && primeraPag.style.fontSize) {
-      document.getElementById('adminFontSize').value = primeraPag.style.fontSize;
+    if (primeraPag) {
+      const sizeVal = primeraPag.dataset.desktopFontSize || primeraPag.style.fontSize;
+      if (sizeVal) document.getElementById('adminFontSize').value = sizeVal;
     }
 
     if (chordsContainer) {
@@ -766,7 +824,12 @@ function actualizarVistaPrevia() {
       ${htmlReseña}
     </div>
   `;
+
+  requestAnimationFrame(() => {
+    ajustarEscalaCancionMovil();
+  });
 }
+
 // Genera y descarga el archivo HTML con la estructura completa tipo Clavelitos
 function guardarNuevaCancion(event) {
   event.preventDefault();
@@ -801,7 +864,7 @@ function guardarNuevaCancion(event) {
     <!-- Contenedor exclusivo para las columnas de estrofas -->
     ${contenidoCancionHTML}${htmlReseña}
   </div>
-</details\n\n`;
+</details>\n\n`;
 
   const blob = new Blob([codigoHTML], { type: 'text/html;charset=utf-8' });
   const enlace = document.createElement('a');
@@ -871,10 +934,11 @@ document.addEventListener('DOMContentLoaded', () => {
     renderROACards();
   }
   cargarCancionesAlIniciar();
-  cargarIndiceCanciones(); // <--- Agrega esta línea aquí
+  cargarIndiceCanciones();
   if (typeof loadQuiz === 'function') {
     loadQuiz();
   }
+  requestAnimationFrame(() => ajustarEscalaCancionMovil());
 });
 
 // ==========================================
@@ -882,10 +946,9 @@ document.addEventListener('DOMContentLoaded', () => {
 // ==========================================
 
 let bibliotecaAcordesAdmin = {};
-let puntosActualesBuilder = []; // [{string: 1, fret: 1, finger: '1'}, ...]
+let puntosActualesBuilder = [];
 let trasteSeleccionadoGlobal = 1;
 
-// Inicializar el diapasón interactivo cuando el DOM esté listo
 document.addEventListener('DOMContentLoaded', function() {
   if (document.getElementById('interactiveFretboard')) {
     dibujarDiapasonInteractivo(1);
@@ -910,7 +973,6 @@ function actualizarTrasteInicial() {
   dibujarDiapasonInteractivo(val);
 }
 
-// Dibuja la cuadrícula SVG con grosores de cuerda progresivos (Cuerda 1 delgada a Cuerda 6 gruesa)
 function dibujarDiapasonInteractivo(startFret) {
   const container = document.getElementById('interactiveFretboard');
   if (!container) return;
@@ -923,13 +985,11 @@ function dibujarDiapasonInteractivo(startFret) {
     svgHTML += `<line x1="30" y1="30" x2="110" y2="30" stroke="#d4af37" stroke-width="5"/>`;
   }
 
-  // Líneas horizontales (Trastes 1 al 4)
   for (let i = 0; i <= 4; i++) {
     let y = 30 + (i * 25);
     svgHTML += `<line x1="30" y1="${y}" x2="110" y2="${y}" stroke="#888" stroke-width="1.5"/>`;
   }
 
-  // Líneas verticales (Cuerdas 1 a 6) con grosor progresivo
   const xCuerdas = [110, 94, 78, 62, 46, 30];
   xCuerdas.forEach((x, index) => {
     let numCuerda = index + 1; 
@@ -954,7 +1014,6 @@ function dibujarDiapasonInteractivo(startFret) {
   container.innerHTML = svgHTML;
 }
 
-// Asigna o cambia el dedo al hacer clic en una casilla
 function manejarClicPunto(cuerda, traste) {
   let index = puntosActualesBuilder.findIndex(p => p.string === cuerda && p.fret === traste);
   
@@ -978,7 +1037,6 @@ function limpiarDiapasonBuilder() {
   dibujarDiapasonInteractivo(trasteSeleccionadoGlobal);
 }
 
-// Guarda el acorde actual en la memoria de la sesión
 function agregarAcordeALaLista() {
   const nombreInput = document.getElementById('builderChordName');
   const descInput = document.getElementById('builderDescription');
@@ -1037,7 +1095,6 @@ function eliminarAcordeDeBiblioteca(nombre) {
   actualizarListaVisualAcordes();
 }
 
-// Convierte los puntos seleccionados en código SVG limpio con grosores progresivos
 function generarSVGPersonalizado(startFret, puntos) {
   let svg = `<svg viewBox="0 0 140 160" style="width: 120px; height: 135px; display: block; margin: 0 auto;" class="w-32 h-36">`;
 
@@ -1048,13 +1105,11 @@ function generarSVGPersonalizado(startFret, puntos) {
     svg += `<line x1="30" y1="30" x2="110" y2="30" stroke="#d4af37" stroke-width="5"/>`;
   }
 
-  // Líneas horizontales (Trastes 1 al 4)
   for (let i = 0; i <= 4; i++) {
     let y = 30 + (i * 25);
     svg += `<line x1="30" y1="${y}" x2="110" y2="${y}" stroke="#888" stroke-width="1.5"/>`;
   }
 
-  // Líneas verticales (Cuerdas 1 a 6) con grosor progresivo
   const xCuerdas = [110, 94, 78, 62, 46, 30];
   xCuerdas.forEach((x, index) => {
     let grosorCuerda = 0.6 + (index * 0.32);
@@ -1075,7 +1130,6 @@ function generarSVGPersonalizado(startFret, puntos) {
   return svg;
 }
 
-// Descarga un archivo con todo el diccionario empaquetado en JS
 function exportarBibliotecaCompletaJS() {
   const keys = Object.keys(bibliotecaAcordesAdmin);
   if (keys.length === 0) {
@@ -1110,7 +1164,6 @@ function mostrarAcordeModal(nombreAcorde) {
 
   title.textContent = `Acorde: ${nombreAcorde}`;
   
-  // Verificamos directamente el objeto importado diagramasAcordesSVG
   if (diagramasAcordesSVG && diagramasAcordesSVG[nombreAcorde]) {
     const acordeData = diagramasAcordesSVG[nombreAcorde];
     content.innerHTML = acordeData.svg || '<p style="color:#ff6b6b;">Diagrama no disponible</p>';
@@ -1128,24 +1181,10 @@ function cerrarModalAcorde() {
   if (modal) modal.style.display = 'none';
 }
 
-// Escuchar clics en cualquier acorde (.c) dentro del cancionero
 document.addEventListener('click', function(event) {
   const acordeSpan = event.target.closest('.c');
   if (acordeSpan) {
     const nombreAcorde = acordeSpan.textContent.trim();
-    console.log("¡Hiciste clic en el acorde:", nombreAcorde); // <-- Rastreo 1
-    
-    if (typeof diagramasAcordesSVG !== 'undefined') {
-      console.log("El diccionario de acordes está disponible:", diagramasAcordesSVG); // <-- Rastreo 2
-      if (diagramasAcordesSVG[nombreAcorde]) {
-        console.log("¡Acorde encontrado en el diccionario!"); // <-- Rastreo 3
-      } else {
-        console.log("AVISO: El acorde '" + nombreAcorde + "' NO está en el diccionario de acordes.js"); // <-- Rastreo 4
-      }
-    } else {
-      console.error("ERROR: diagramasAcordesSVG no está definido.");
-    }
-    
     if (nombreAcorde) {
       mostrarAcordeModal(nombreAcorde);
     }
@@ -1183,3 +1222,4 @@ window.addEventListener('resize', ajustarEscalaCancionMovil);
 window.addEventListener('orientationchange', () => {
   setTimeout(ajustarEscalaCancionMovil, 150);
 });
+```[cite: 27]
