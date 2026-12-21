@@ -31,7 +31,7 @@ const roaData = [
   { num: 19, nombre: "Gustavo Franco Rubina Medina", mote: "Largo Adams", profesion: "Psicología", anio: "2023", padrino: "Nobita", testigo: "Centella", fecha: "10 de diciembre", hora: "02:00 am", lugar: "Pueblito Boyacense, Duitama, Colombia", foto: "./assets/Largo.jpg"},
   { num: 20, nombre: "Jaime Arturo Pacheco Retamozo", mote: "Charlie Brown", profesion: "Contabilidad y Auditoría", anio: "2024", padrino: "Largo", testigo: "Cucho", fecha: "29 de junio", hora: "-", lugar: "Parque militar Francisco Bolognesi, Pueblo Libre, Perú", foto: "./assets/charlie-brown.jpg"},
   { num: 21, nombre: "Jose Andres Quispe Abanto", mote: "Flan", profesion: "Enfermería", anio: "2024", padrino: "Quimico", testigo: "Cucho", fecha: "29 de junio", hora: "-", lugar: "Plaza Bolívar, Pueblo Libre, Perú", foto: "./assets/flan.jpg"},
-  { num: 22, nombre: "Carlos Antonio Loayza Prado", mote: "Kbooms", profesion: "Medicina Humana", anio: "2024", padrino: "Olaf", testigo: "Nobita",fecha: "29 de junio", hora: "-", lugar: "Plaza Bolívar, Pueblo Libre, Perú", foto: "./assets/kbooms.jpg"},
+  { num: 22, nombre: "Carlos Antonio Loayza Prado", mote: "Kbooms", profesion: "Medicina Humana", anio: "2024", padrino: "Olaf", testigo: "Nobita", fecha: "29 de junio", hora: "-", lugar: "Plaza Bolívar, Pueblo Libre, Perú", foto: "./assets/kbooms.jpg"},
   { num: 23, nombre: "Joseph Elí Victor Carmen Rodriguez", mote: "jackie chan", profesion: "Medicina Humana", anio: "2026", padrino: "nobita", testigo: "rex", fecha: "11 de septiembre de 2026", hora: "7:30 pm", lugar: "Plaza de San Blas, Cusco, Perú", foto: "./assets/jackie-chu.jpg" },
   { num: 24, nombre: "Josué Luis Sánchez Hurtado", mote: "Messi", profesion: "Medicina Humana", anio: "2026", padrino: "Químico", testigo: "Jackie Chan", fecha: "12 de Diciembre de 2026", hora: "11:15 pm", lugar: "Parque José Del Carmen Marín Arista, la molina", foto: "./assets/" },
   { num: 25, nombre: "Jesus Adrian Durand Huamaní", mote: "Hormiga", profesion: "Ingenieria Industrial", anio: "2026", padrino: "nobita", testigo: "rex", fecha: "12 de Diciembre de 2026", hora: "11:30 pm", lugar: "Parque José Del Carmen Marín Arista, la molina", foto: "./assets/" },
@@ -69,7 +69,9 @@ function switchTab(tabId) {
         selectedTab.classList.add('active');
     }
 
-    const navBtnToActivate = document.querySelector(`.nav-btn[onclick*="${tabId}"]`);
+    const navBtnToActivate =
+      document.querySelector(`.nav-btn[data-tab="${tabId}"]`) ||
+      document.querySelector(`.nav-btn[onclick*="${tabId}"]`);
     if (navBtnToActivate) {
         navBtnToActivate.classList.add('active');
     }
@@ -82,7 +84,6 @@ function switchTab(tabId) {
         cargarGaleriaPublica();
     }
     
-    // Inicializar el creador si entran a admin
     if (tabId === 'admin') {
         inicializarCreadorAcordes();
         requestAnimationFrame(() => ajustarEscalaCancionMovil());
@@ -93,9 +94,8 @@ function switchTab(tabId) {
     }
 
     window.scrollTo({ top: 0, behavior: 'smooth' });
-} 
+}
 
-// Filtro para el Cancionero Dinámico
 // Filtro inteligente para el Cancionero (Busca por título, género o compás)
 function filterSongs() {
   const input = document.getElementById('songSearch');
@@ -204,13 +204,11 @@ function ajustarEscalaCancionMovil() {
     const cols = containerCols(page);
     const lines = Array.from(page.querySelectorAll('.song-line'));
 
-    // Ancho real útil de la columna deslizable descontando su padding horizontal
     const computedStyle = getComputedStyle(page);
     const padX = (parseFloat(computedStyle.paddingLeft) || 0) + (parseFloat(computedStyle.paddingRight) || 0);
     const baseWidth = page.clientWidth || page.parentElement?.clientWidth || window.innerWidth;
     const availableWidth = baseWidth - padX - 6;
 
-    // Restablece variable base para CSS clamp()
     page.style.setProperty('--base-font', `${baseDesktopPx}px`);
 
     if (!esMovil && !esLandscapeMovil) {
@@ -238,7 +236,6 @@ function ajustarEscalaCancionMovil() {
       return;
     }
 
-    // En móvil (vertical u horizontal): ajusta al ancho real de la columna con margen seguro
     const factorInicial = esLandscapeMovil ? 0.65 : 0.92;
     let candidatePx = Math.max(9.5, baseDesktopPx * factorInicial);
     page.style.fontSize = `${candidatePx}px`;
@@ -352,19 +349,73 @@ function filterROACards() {
 let galeriaItems = [];
 let filtroGaleriaActivo = 'todos';
 let lightboxIndex = -1;
+const cachePrecarga = new Map();
+
+function escaparHtml(valor) {
+  return String(valor ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function obtenerThumbGaleria(item) {
+  if (item && typeof item.thumb === 'string' && item.thumb.trim()) {
+    return item.thumb.trim();
+  }
+  const src = String(item?.src || '');
+  const match = src.match(/^\.\/galeria\/fotos\/(.+)$/i);
+  if (!match) return src;
+  const nombre = match[1];
+  const sinExt = nombre.replace(/\.[^./]+$/, '');
+  return `./galeria/thumbs/${sinExt}.jpg`;
+}
+
+function parsearSegundosHora(item) {
+  const raw = String(item?.hora || item?.horaInicio || '').trim();
+  if (!raw) return Number.MAX_SAFE_INTEGER;
+  const partes = raw.split(':').map(n => Number(n));
+  if (partes.some(Number.isNaN)) return Number.MAX_SAFE_INTEGER;
+  const [h = 0, m = 0, s = 0] = partes;
+  return h * 3600 + m * 60 + s;
+}
+
+function compararItemsGaleria(a, b) {
+  const cmpFecha = String(b?.fecha || '').localeCompare(String(a?.fecha || ''));
+  if (cmpFecha !== 0) return cmpFecha;
+
+  const horaA = parsearSegundosHora(a);
+  const horaB = parsearSegundosHora(b);
+  if (horaA !== horaB) return horaA - horaB;
+
+  const ordenA = Number.isFinite(Number(a?.orden)) ? Number(a.orden) : Number.MAX_SAFE_INTEGER;
+  const ordenB = Number.isFinite(Number(b?.orden)) ? Number(b.orden) : Number.MAX_SAFE_INTEGER;
+  if (ordenA !== ordenB) return ordenA - ordenB;
+
+  return String(a?.id || '').localeCompare(String(b?.id || ''));
+}
+
+function manejarErrorThumb(imgEl) {
+  const fullSrc = imgEl?.dataset?.full;
+  if (fullSrc && imgEl.src !== fullSrc) {
+    imgEl.onerror = null;
+    imgEl.src = fullSrc;
+  }
+}
 
 async function cargarGaleriaPublica() {
   const timeline = document.getElementById('galeriaTimeline');
   if (!timeline) return;
 
   try {
-    const resp = await fetch('./galeria/galeria-publica.json');
+    const resp = await fetch('./galeria/galeria-publica.json', { cache: 'no-cache' });
     if (!resp.ok) throw new Error('No se pudo cargar galeria-publica.json');
     const data = await resp.json();
 
     galeriaItems = (Array.isArray(data) ? data : [])
       .filter(item => item.epoca !== 'ascensos' && item.tipo !== 'ascenso')
-      .sort((a, b) => String(b.fecha || '').localeCompare(String(a.fecha || '')));
+      .sort(compararItemsGaleria);
 
     renderizarFiltrosGaleria();
     renderizarTimelineGaleria();
@@ -380,8 +431,8 @@ function renderizarFiltrosGaleria() {
 
   const anios = ['todos', ...new Set(galeriaItems.map(i => i.anio).filter(Boolean))];
   cont.innerHTML = anios.map(anio => `
-    <button type="button" class="galeria-filter-btn ${filtroGaleriaActivo === anio ? 'active' : ''}" onclick="filtrarGaleria('${anio}')">
-      ${anio === 'todos' ? 'Todo' : anio}
+    <button type="button" class="galeria-filter-btn ${filtroGaleriaActivo === anio ? 'active' : ''}" onclick="filtrarGaleria('${escaparHtml(anio)}')">
+      ${anio === 'todos' ? 'Todo' : escaparHtml(anio)}
     </button>
   `).join('');
 }
@@ -414,18 +465,27 @@ function renderizarTimelineGaleria() {
 
   let html = '';
   grupos.forEach((items, fechaLabel) => {
-    html += `<div class="timeline-group"><div class="timeline-date-node">${fechaLabel}</div><div class="timeline-cards-grid">`;
+    html += `<div class="timeline-group"><div class="timeline-date-node">${escaparHtml(fechaLabel)}</div><div class="timeline-cards-grid">`;
     items.forEach(item => {
       const idxReal = galeriaItems.findIndex(x => x.id === item.id);
+      const thumbSrc = obtenerThumbGaleria(item);
       html += `
         <article class="timeline-photo-card">
-          <img src="${item.src}" alt="${item.titulo}" loading="lazy" onclick="abrirLightboxGaleria(${idxReal})">
+          <img
+            src="${escaparHtml(thumbSrc)}"
+            data-full="${escaparHtml(item.src)}"
+            alt="${escaparHtml(item.titulo)}"
+            loading="lazy"
+            decoding="async"
+            onclick="abrirLightboxGaleria(${idxReal})"
+            onerror="manejarErrorThumb(this)"
+          >
           <div class="timeline-photo-footer">
             <div>
-              <strong>${item.titulo}</strong><br>
-              <small>${item.lugar || ''}</small>
+              <strong>${escaparHtml(item.titulo)}</strong><br>
+              <small>${escaparHtml(item.lugar || '')}</small>
             </div>
-            <button type="button" class="btn-descargar-foto" onclick="descargarFotoGaleriaPorId('${item.id}')">Descargar</button>
+            <button type="button" class="btn-descargar-foto" onclick="descargarFotoGaleriaPorId('${escaparHtml(item.id)}')">Descargar</button>
           </div>
         </article>`;
     });
@@ -433,6 +493,37 @@ function renderizarTimelineGaleria() {
   });
 
   timeline.innerHTML = html;
+}
+
+function precargarOriginal(src) {
+  if (!src) return Promise.resolve();
+  if (cachePrecarga.has(src)) return cachePrecarga.get(src);
+
+  const promesa = (async () => {
+    const img = new Image();
+    img.decoding = 'async';
+    img.src = src;
+    if (typeof img.decode === 'function') {
+      await img.decode();
+    } else {
+      await new Promise((resolve, reject) => {
+        img.onload = resolve;
+        img.onerror = reject;
+      });
+    }
+    return img;
+  })().catch(() => null);
+
+  cachePrecarga.set(src, promesa);
+  return promesa;
+}
+
+function precargarVecinasLightbox(index) {
+  if (galeriaItems.length < 2) return;
+  const prevIdx = (index - 1 + galeriaItems.length) % galeriaItems.length;
+  const nextIdx = (index + 1) % galeriaItems.length;
+  precargarOriginal(galeriaItems[prevIdx]?.src);
+  precargarOriginal(galeriaItems[nextIdx]?.src);
 }
 
 async function descargarFotoGaleria(item) {
@@ -460,25 +551,50 @@ function descargarFotoGaleriaPorId(id) {
   descargarFotoGaleria(item);
 }
 
-function abrirLightboxGaleria(index) {
+async function abrirLightboxGaleria(index) {
   if (index < 0 || index >= galeriaItems.length) return;
   lightboxIndex = index;
   const item = galeriaItems[index];
   const modal = document.getElementById('galeriaLightbox');
-  if (!modal) return;
+  const imgEl = document.getElementById('lightboxImg');
+  if (!modal || !imgEl) return;
 
-  document.getElementById('lightboxImg').src = item.src;
-  document.getElementById('lightboxImg').alt = item.titulo || '';
-  document.getElementById('lightboxTitulo').textContent = item.titulo || '';
-  document.getElementById('lightboxDetalle').textContent = `${item.etiquetaFecha || item.fecha || ''} · ${item.lugar || ''}`;
-  document.getElementById('lightboxDescargarBtn').onclick = () => descargarFotoGaleria(item);
+  const tituloEl = document.getElementById('lightboxTitulo');
+  const detalleEl = document.getElementById('lightboxDetalle');
+  const btnDescarga = document.getElementById('lightboxDescargarBtn');
+
+  if (tituloEl) tituloEl.textContent = item.titulo || '';
+  if (detalleEl) {
+    detalleEl.textContent = `${item.etiquetaFecha || item.fecha || ''} · ${item.lugar || ''} (cargando original...)`;
+  }
+  if (btnDescarga) btnDescarga.onclick = () => descargarFotoGaleria(item);
+
+  const thumbSrc = obtenerThumbGaleria(item);
+  imgEl.onerror = () => {
+    imgEl.onerror = null;
+    imgEl.src = item.src;
+  };
+  imgEl.src = thumbSrc;
+  imgEl.alt = item.titulo || '';
   modal.style.display = 'flex';
+
+  await precargarOriginal(item.src);
+
+  if (lightboxIndex === index) {
+    imgEl.src = item.src;
+    if (detalleEl) {
+      detalleEl.textContent = `${item.etiquetaFecha || item.fecha || ''} · ${item.lugar || ''}`;
+    }
+  }
+
+  precargarVecinasLightbox(index);
 }
 
 function cerrarLightboxGaleria(event) {
   if (event && event.target !== event.currentTarget) return;
   const modal = document.getElementById('galeriaLightbox');
   if (modal) modal.style.display = 'none';
+  lightboxIndex = -1;
 }
 
 function navegarLightboxGaleria(delta) {
@@ -704,7 +820,6 @@ function checkAnswer(selectedIdx) {
 const ADMIN_PASS = "messi180411pm";
 let esAdminAutenticado = false;
 
-// Solicitud de Contraseña para entrar al Panel Admin
 function solicitarAccesoAdmin() {
   if (esAdminAutenticado) {
     poblarSelectorCanciones();
@@ -724,7 +839,6 @@ function solicitarAccesoAdmin() {
   }
 }
 
-// Convierte texto con [Acorde] y [SALTO] a la estructura idéntica a Clavelitos (.song-page y .cols-N)
 function parsearTextoACancioneroHTML(texto, fontSize) {
   if (!texto) texto = '';
   
@@ -775,7 +889,6 @@ function parsearTextoACancioneroHTML(texto, fontSize) {
   return `<div class="song-chords-container multi-page ${colsClass}">${htmlPaginas}</div>`;
 }
 
-// Convierte HTML de vuelta a [Acorde] y [SALTO] para edición
 function desparsearHTMLaTexto(cancionContainer) {
   let textoFinal = '';
   const paginas = cancionContainer.querySelectorAll('.song-page, .song-column');
@@ -836,7 +949,6 @@ function desparsearHTMLaTexto(cancionContainer) {
   return textoFinal;
 }
 
-// Llena el selector desplegable con las canciones existentes para lectura/edición
 function poblarSelectorCanciones() {
   const selector = document.getElementById('adminSongSelector');
   if (!selector) return;
@@ -856,7 +968,6 @@ function poblarSelectorCanciones() {
   });
 }
 
-// Carga los datos de la canción seleccionada en los campos del formulario
 function cargarCancionParaEditar() {
   const selector = document.getElementById('adminSongSelector');
   const selectedId = selector.value;
@@ -905,7 +1016,6 @@ function cargarCancionParaEditar() {
   }
 }
 
-// Inserta una etiqueta de acorde [Acorde] justo donde está el cursor
 function insertarAcordeEnCursor() {
   const textarea = document.getElementById('adminLyrics');
   if (!textarea) return;
@@ -926,7 +1036,6 @@ function insertarAcordeEnCursor() {
   actualizarVistaPrevia();
 }
 
-// Inserta la marca de salto de columna [SALTO] en el cursor
 function insertarSaltoColumna() {
   const textarea = document.getElementById('adminLyrics');
   if (!textarea) return;
@@ -944,7 +1053,6 @@ function insertarSaltoColumna() {
   actualizarVistaPrevia();
 }
 
-// Renderiza la vista previa en tiempo real
 function actualizarVistaPrevia() {
   const container = document.getElementById('livePreviewContainer');
   if (!container) return;
@@ -964,7 +1072,6 @@ function actualizarVistaPrevia() {
   if (historyText.trim() || historyImg.trim()) {
     const parrafos = historyText.split('\n').filter(p => p.trim() !== '').map(p => `<p>${p}</p>`).join('\n      ');
     htmlReseña = `
-    <!-- RESEÑA HISTÓRICA -->
     <div class="history-text">
       ${parrafos}${historyImg.trim() ? `
       <div class="history-img-container">
@@ -991,7 +1098,6 @@ function actualizarVistaPrevia() {
   });
 }
 
-// Genera y descarga el archivo HTML con la estructura completa tipo Clavelitos
 function guardarNuevaCancion(event) {
   event.preventDefault();
 
@@ -1038,7 +1144,6 @@ function guardarNuevaCancion(event) {
   alert('¡Código HTML estructurado y descargado con éxito!');
 }
 
-// Función para renderizar o actualizar canciones guardadas en localStorage
 function renderizarOActualizarCancion(cancion) {
   const songListContainer = document.querySelector('.song-list');
   if (!songListContainer) return;
@@ -1073,7 +1178,6 @@ function renderizarOActualizarCancion(cancion) {
   `;
 }
 
-// Cargar cambios guardados al abrir la página
 function cargarCancionesAlIniciar() {
   poblarSelectorCanciones();
 
@@ -1089,33 +1193,12 @@ function cargarCancionesAlIniciar() {
   });
 }
 
-// Inicialización centralizada de la aplicación
-document.addEventListener('DOMContentLoaded', () => {
-  if (typeof renderROACards === 'function') {
-    renderROACards();
-  }
-  cargarCancionesAlIniciar();
-  cargarIndiceCanciones();
-  cargarGaleriaPublica();
-  if (typeof loadQuiz === 'function') {
-    loadQuiz();
-  }
-  requestAnimationFrame(() => ajustarEscalaCancionMovil());
-});
-
 // ==========================================
 // CREADOR MASIVO DE BIBLIOTECA DE ACORDES SVG
 // ==========================================
-
 let bibliotecaAcordesAdmin = {};
 let puntosActualesBuilder = [];
 let trasteSeleccionadoGlobal = 1;
-
-document.addEventListener('DOMContentLoaded', function() {
-  if (document.getElementById('interactiveFretboard')) {
-    dibujarDiapasonInteractivo(1);
-  }
-});
 
 function inicializarCreadorAcordes() {
   const container = document.getElementById('interactiveFretboard');
@@ -1123,7 +1206,7 @@ function inicializarCreadorAcordes() {
     dibujarDiapasonInteractivo(trasteSeleccionadoGlobal);
   }
 }
- 
+
 function actualizarTrasteInicial() {
   const input = document.getElementById('builderStartFret');
   if (!input) return;
@@ -1353,6 +1436,23 @@ document.addEventListener('click', function(event) {
   }
 });
 
+// Inicialización centralizada de la aplicación
+document.addEventListener('DOMContentLoaded', () => {
+  if (typeof renderROACards === 'function') {
+    renderROACards();
+  }
+  cargarCancionesAlIniciar();
+  cargarIndiceCanciones();
+  cargarGaleriaPublica();
+  if (typeof loadQuiz === 'function') {
+    loadQuiz();
+  }
+  if (document.getElementById('interactiveFretboard')) {
+    dibujarDiapasonInteractivo(1);
+  }
+  requestAnimationFrame(() => ajustarEscalaCancionMovil());
+});
+
 // Exponer funciones globales para los eventos onclick del HTML y módulos
 window.switchTab = switchTab;
 window.filterSongs = filterSongs;
@@ -1368,6 +1468,8 @@ window.guardarNuevaCancion = guardarNuevaCancion;
 window.filterROACards = filterROACards;
 window.cargarGaleriaPublica = cargarGaleriaPublica;
 window.filtrarGaleria = filtrarGaleria;
+window.manejarErrorThumb = manejarErrorThumb;
+window.descargarFotoGaleria = descargarFotoGaleria;
 window.descargarFotoGaleriaPorId = descargarFotoGaleriaPorId;
 window.abrirLightboxGaleria = abrirLightboxGaleria;
 window.cerrarLightboxGaleria = cerrarLightboxGaleria;
@@ -1380,11 +1482,6 @@ window.eliminarAcordeDeBiblioteca = eliminarAcordeDeBiblioteca;
 window.exportarBibliotecaCompletaJS = exportarBibliotecaCompletaJS;
 window.mostrarAcordeModal = mostrarAcordeModal;
 window.cerrarModalAcorde = cerrarModalAcorde;
-
-window.cerrarModalAcorde = function() {
-  const modal = document.getElementById('chordModal');
-  if (modal) modal.style.display = 'none';
-};
 
 window.addEventListener('resize', ajustarEscalaCancionMovil);
 window.addEventListener('orientationchange', () => {
