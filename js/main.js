@@ -32,7 +32,10 @@ const roaData = [
   { num: 20, nombre: "Jaime Arturo Pacheco Retamozo", mote: "Charlie Brown", profesion: "Contabilidad y Auditoría", anio: "2024", padrino: "Largo", testigo: "Cucho", fecha: "29 de junio", hora: "-", lugar: "Parque militar Francisco Bolognesi, Pueblo Libre, Perú", foto: "./assets/charlie-brown.jpg"},
   { num: 21, nombre: "Jose Andres Quispe Abanto", mote: "Flan", profesion: "Enfermería", anio: "2024", padrino: "Quimico", testigo: "Cucho", fecha: "29 de junio", hora: "-", lugar: "Plaza Bolívar, Pueblo Libre, Perú", foto: "./assets/flan.jpg"},
   { num: 22, nombre: "Carlos Antonio Loayza Prado", mote: "Kbooms", profesion: "Medicina Humana", anio: "2024", padrino: "Olaf", testigo: "Nobita",fecha: "29 de junio", hora: "-", lugar: "Plaza Bolívar, Pueblo Libre, Perú", foto: "./assets/kbooms.jpg"},
-  { num: 23, nombre: "Joseph Elí Victor Carmen Rodriguez", mote: "jackie chan", profesion: "Medicina Humana", anio: "2026", padrino: "nobita", testigo: "rex", fecha: "11 de septiembre de 2026", hora: "7:30 pm", lugar: "Plaza de San Blas, Cusco, Perú", foto: "./assets/jackie-chu.jpg" }
+  { num: 23, nombre: "Joseph Elí Victor Carmen Rodriguez", mote: "jackie chan", profesion: "Medicina Humana", anio: "2026", padrino: "nobita", testigo: "rex", fecha: "11 de septiembre de 2026", hora: "7:30 pm", lugar: "Plaza de San Blas, Cusco, Perú", foto: "./assets/jackie-chu.jpg" },
+  { num: 24, nombre: "Josué Luis Sánchez Hurtado", mote: "Messi", profesion: "Medicina Humana", anio: "2026", padrino: "Químico", testigo: "Jackie Chan", fecha: "12 de Diciembre de 2026", hora: "11:15 pm", lugar: "Parque José Del Carmen Marín Arista, la molina", foto: "./assets/" },
+  { num: 25, nombre: "Jesus Adrian Durand Huamaní", mote: "Hormiga", profesion: "Ingenieria Industrial", anio: "2026", padrino: "nobita", testigo: "rex", fecha: "12 de Diciembre de 2026", hora: "11:30 pm", lugar: "Parque José Del Carmen Marín Arista, la molina", foto: "./assets/" },
+  { num: 26, nombre: "Christopher Josías Benly Cruz López", mote: "Oso noble", profesion: "Medicina Humana", anio: "2026", padrino: "nobita", testigo: "rex", fecha: "12 de Diciembre de 2026", hora: "11:45 pm", lugar: "Parque José Del Carmen Marín Arista, la molina", foto: "./assets/" }
 ];
 
 // Decálogo del Pardillo
@@ -231,9 +234,9 @@ function ajustarEscalaCancionMovil() {
       return;
     }
 
-    // En móvil (vertical u horizontal): parte del tamaño pensado para PC y ajusta al ancho real
-    const factorInicial = esLandscapeMovil ? 0.78 : 1.05;
-    let candidatePx = Math.max(11, baseDesktopPx * factorInicial);
+    // En móvil (vertical u horizontal): ajusta al ancho real de la columna con margen seguro
+    const factorInicial = esLandscapeMovil ? 0.65 : 0.92;
+    let candidatePx = Math.max(9.5, baseDesktopPx * factorInicial);
     page.style.fontSize = `${candidatePx}px`;
 
     if (availableWidth > 0 && lines.length) {
@@ -249,9 +252,9 @@ function ajustarEscalaCancionMovil() {
         }
       });
 
-      candidatePx = candidatePx * minRatio * 0.96;
-      const minFloor = esLandscapeMovil ? 9 : 10.5;
-      const maxCeiling = esLandscapeMovil ? 15 : 19;
+      candidatePx = candidatePx * minRatio * 0.94;
+      const minFloor = esLandscapeMovil ? 7.5 : 8.5;
+      const maxCeiling = esLandscapeMovil ? 14 : 17;
       const finalPx = Math.max(minFloor, Math.min(maxCeiling, +candidatePx.toFixed(2)));
       page.style.fontSize = `${finalPx}px`;
     }
@@ -943,9 +946,6 @@ document.addEventListener('DOMContentLoaded', () => {
   if (typeof loadQuiz === 'function') {
     loadQuiz();
   }
-  if (document.getElementById('interactiveFretboard')) {
-    dibujarDiapasonInteractivo(1);
-  }
   requestAnimationFrame(() => ajustarEscalaCancionMovil());
 });
 
@@ -956,6 +956,12 @@ document.addEventListener('DOMContentLoaded', () => {
 let bibliotecaAcordesAdmin = {};
 let puntosActualesBuilder = [];
 let trasteSeleccionadoGlobal = 1;
+
+document.addEventListener('DOMContentLoaded', function() {
+  if (document.getElementById('interactiveFretboard')) {
+    dibujarDiapasonInteractivo(1);
+  }
+});
 
 function inicializarCreadorAcordes() {
   const container = document.getElementById('interactiveFretboard');
@@ -1214,6 +1220,11 @@ window.eliminarAcordeDeBiblioteca = eliminarAcordeDeBiblioteca;
 window.exportarBibliotecaCompletaJS = exportarBibliotecaCompletaJS;
 window.mostrarAcordeModal = mostrarAcordeModal;
 window.cerrarModalAcorde = cerrarModalAcorde;
+
+window.cerrarModalAcorde = function() {
+  const modal = document.getElementById('chordModal');
+  if (modal) modal.style.display = 'none';
+};
 
 window.addEventListener('resize', ajustarEscalaCancionMovil);
 window.addEventListener('orientationchange', () => {
