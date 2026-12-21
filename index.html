@@ -99,15 +99,15 @@
     </div>
 
     <!-- Menú por pestañas dinámicas -->
-    <nav class="main-nav">
-      <button class="nav-btn active" onclick="switchTab('inicio')">Inicio</button>
-      <button class="nav-btn" onclick="switchTab('cancionero')">Cancionero</button>
-      <button class="nav-btn" onclick="switchTab('tutoriales')">Tutoriales</button>
-      <button class="nav-btn" onclick="switchTab('decalogo')">Decálogo</button>
-      <button class="nav-btn" onclick="switchTab('roa')">ROA</button>
-      <button class="nav-btn" onclick="switchTab('galeria')">Galería</button>
-      <button class="nav-btn" onclick="switchTab('minijuegos')">Minijuegos</button>
-      <button class="nav-btn" onclick="solicitarAccesoAdmin()">Admin</button>
+    <nav class="main-nav" aria-label="Secciones principales">
+      <button type="button" class="nav-btn active" data-tab="inicio" onclick="switchTab('inicio')">Inicio</button>
+      <button type="button" class="nav-btn" data-tab="cancionero" onclick="switchTab('cancionero')">Cancionero</button>
+      <button type="button" class="nav-btn" data-tab="tutoriales" onclick="switchTab('tutoriales')">Tutoriales</button>
+      <button type="button" class="nav-btn" data-tab="decalogo" onclick="switchTab('decalogo')">Decálogo</button>
+      <button type="button" class="nav-btn" data-tab="roa" onclick="switchTab('roa')">ROA</button>
+      <button type="button" class="nav-btn" data-tab="galeria" onclick="switchTab('galeria')">Galería</button>
+      <button type="button" class="nav-btn" data-tab="minijuegos" onclick="switchTab('minijuegos')">Minijuegos</button>
+      <button type="button" class="nav-btn" onclick="solicitarAccesoAdmin()">Admin</button>
     </nav>
   </header>
 
@@ -121,7 +121,7 @@
       
       <!-- Selector para cargar canciones a editar -->
       <div style="margin-bottom: 1.5rem; padding: 12px; background: rgba(212, 175, 55, 0.1); border: 1px solid #d4af37; border-radius: 6px;">
-        <label><strong>Selecciona una canción para editar:</strong></label>
+        <label for="adminSongSelector"><strong>Selecciona una canción para editar:</strong></label>
         <select id="adminSongSelector" onchange="cargarCancionParaEditar()" style="width:100%; padding:8px; margin-top:5px; background:#1a1025; color:#fff; border:1px solid #d4af37; border-radius:4px;">
           <option value="nueva">-- Crear una canción nueva --</option>
         </select>
@@ -131,24 +131,24 @@
         <input type="hidden" id="adminSongId" value="">
 
         <div style="margin-bottom: 1rem;">
-          <label><strong>Título de la Canción:</strong></label>
+          <label for="adminTitle"><strong>Título de la Canción:</strong></label>
           <input type="text" id="adminTitle" required oninput="actualizarVistaPrevia()" style="width:100%; padding:8px; margin-top:5px; background:#1a1025; color:#fff; border:1px solid #d4af37; border-radius:4px;">
         </div>
 
         <div style="margin-bottom: 1rem;">
-          <label><strong>Ritmo / Ritmo (Badge):</strong> (ej: vals 3/4, pasodoble 2/4)</label>
+          <label for="adminBadge"><strong>Ritmo / Ritmo (Badge):</strong> (ej: vals 3/4, pasodoble 2/4)</label>
           <input type="text" id="adminBadge" placeholder="vals 3/4" required oninput="actualizarVistaPrevia()" style="width:100%; padding:8px; margin-top:5px; background:#1a1025; color:#fff; border:1px solid #d4af37; border-radius:4px;">
         </div>
 
         <div style="margin-bottom: 1rem;">
-          <label><strong>Intro / Notas adicionales:</strong></label>
+          <label for="adminIntro"><strong>Intro / Notas adicionales:</strong></label>
           <input type="text" id="adminIntro" placeholder="intro: | E (2 compases) - Am (2 compases) |" oninput="actualizarVistaPrevia()" style="width:100%; padding:8px; margin-top:5px; background:#1a1025; color:#fff; border:1px solid #d4af37; border-radius:4px;">
         </div>
 
         <!-- Tamaño de Fuente Personalizado y Columnas -->
         <div style="display: flex; gap: 10px; margin-bottom: 1rem; flex-wrap: wrap;">
           <div style="flex: 1; min-width: 200px;">
-            <label><strong>Tamaño de Fuente Personalizado:</strong></label>
+            <label for="adminFontSize"><strong>Tamaño de Fuente Personalizado:</strong></label>
             <input type="text" id="adminFontSize" list="fontSizeOptions" value="0.88rem" placeholder="Ej: 0.88rem o 14px" oninput="actualizarVistaPrevia()" style="width:100%; padding:8px; margin-top:5px; background:#1a1025; color:#fff; border:1px solid #d4af37; border-radius:4px;">
             <datalist id="fontSizeOptions">
               <option value="0.70rem"></option>
@@ -161,7 +161,7 @@
             </datalist>
           </div>
           <div style="flex: 1; min-width: 200px;">
-            <label><strong>Distribución Máxima de Columnas:</strong></label>
+            <label for="adminColumns"><strong>Distribución Máxima de Columnas:</strong></label>
             <select id="adminColumns" onchange="actualizarVistaPrevia()" style="width:100%; padding:8px; margin-top:5px; background:#1a1025; color:#fff; border:1px solid #d4af37; border-radius:4px;">
               <option value="1" selected>1 Columna (Normal)</option>
               <option value="2">2 Columnas</option>
@@ -175,7 +175,7 @@
         <!-- Letra y Acordes -->
         <div style="margin-bottom: 1rem;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; flex-wrap: wrap; gap: 5px;">
-            <label><strong>Letra y Acordes:</strong></label>
+            <label for="adminLyrics"><strong>Letra y Acordes:</strong></label>
             <div style="display:flex; gap:5px;">
               <button type="button" onclick="insertarAcordeEnCursor()" class="gold-btn" style="padding: 4px 10px; font-size: 0.85rem;">+ Insertar Acorde</button>
               <button type="button" onclick="insertarSaltoColumna()" class="gold-btn" style="padding: 4px 10px; font-size: 0.85rem; background:#3498db; color:#fff;">|&lt;- Salto Columna / Página</button>
@@ -189,10 +189,10 @@
 
         <!-- Reseña Histórica Opcional -->
         <div style="margin-bottom: 1rem; padding: 12px; background: rgba(255,255,255,0.03); border: 1px solid rgba(212,175,55,0.3); border-radius: 6px;">
-          <label><strong>Reseña Histórica (Opcional):</strong></label>
+          <label for="adminHistory"><strong>Reseña Histórica (Opcional):</strong></label>
           <textarea id="adminHistory" rows="4" oninput="actualizarVistaPrevia()" placeholder="Escribe aquí la historia o datos curiosos de la canción..." style="width:100%; padding:8px; margin-top:5px; background:#1a1025; color:#fff; border:1px solid #d4af37; border-radius:4px;"></textarea>
           
-          <label style="margin-top: 10px; display: block;"><strong>Ruta de Imagen Histórica (Opcional):</strong></label>
+          <label for="adminHistoryImg" style="margin-top: 10px; display: block;"><strong>Ruta de Imagen Histórica (Opcional):</strong></label>
           <input type="text" id="adminHistoryImg" placeholder="assets/reseña-historica1.png" oninput="actualizarVistaPrevia()" style="width:100%; padding:8px; margin-top:5px; background:#1a1025; color:#fff; border:1px solid #d4af37; border-radius:4px;">
         </div>
 
@@ -220,18 +220,18 @@
           <div style="flex: 1; min-width: 260px; background: rgba(0,0,0,0.4); padding: 1rem; border-radius: 8px; border: 1px solid rgba(212,175,55,0.3);">
             
             <div style="margin-bottom: 1rem;">
-              <label><strong>Nombre del Acorde:</strong></label>
+              <label for="builderChordName"><strong>Nombre del Acorde:</strong></label>
               <input type="text" id="builderChordName" value="Am" placeholder="Ej: F#m, C7, Bm" style="width:100%; padding:8px; margin-top:5px; background:#1a1025; color:#fff; border:1px solid #d4af37; border-radius:4px; font-family:monospace; font-size: 1.1rem;">
             </div>
 
             <div style="margin-bottom: 1rem;">
-              <label><strong>Traste Inicial del Mástil:</strong> <span id="labelStartFret" style="color: #d4af37; font-weight: bold;">1</span></label>
+              <label for="builderStartFret"><strong>Traste Inicial del Mástil:</strong> <span id="labelStartFret" style="color: #d4af37; font-weight: bold;">1</span></label>
               <input type="number" id="builderStartFret" min="1" max="12" value="1" onchange="actualizarTrasteInicial()" style="width:100%; padding:8px; margin-top:5px; background:#1a1025; color:#fff; border:1px solid #d4af37; border-radius:4px;">
               <small style="color: #888; display: block; margin-top: 3px;">Cambia a 3, 5, etc., si el acorde se toca más arriba en el mástil.</small>
             </div>
 
             <div style="margin-bottom: 1rem;">
-              <label><strong>Descripción Corta / Dedos:</strong></label>
+              <label for="builderDescription"><strong>Descripción Corta / Dedos:</strong></label>
               <input type="text" id="builderDescription" placeholder="Ej: Dedo 1 en cuerda 2 traste 1..." style="width:100%; padding:8px; margin-top:5px; background:#1a1025; color:#fff; border:1px solid #d4af37; border-radius:4px;">
             </div>
 
@@ -321,6 +321,14 @@
       </div>
     </section>
 
+    <!-- SECCIÓN: TUTORIALES -->
+    <section id="tutoriales" class="tab-content">
+      <div class="section-card">
+        <h2>Tutoriales</h2>
+        <div id="tutorialesLista"></div>
+      </div>
+    </section>
+
     <!-- SECCIÓN: DECÁLOGO -->
     <section id="decalogo" class="tab-content">
       <div class="section-card">
@@ -361,14 +369,13 @@
     <!-- SECCIÓN: GALERÍA PÚBLICA (Línea de Tiempo y Descarga) -->
     <section id="galeria" class="tab-content">
       <div class="section-card">
-        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+        <div class="galeria-header" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
           <div>
             <h2>Galería Pública · Línea de Tiempo</h2>
             <p class="subtitle">Tocadas, ensayos y momentos históricos (sin registros de ascenso).</p>
           </div>
-          <button type="button" class="gold-btn" onclick="toggleSepiaGaleria()">Modo archivo sepia</button>
         </div>
-        <div id="galeriaFiltros" class="galeria-filtros"></div>
+        <div id="galeriaFiltros" class="galeria-filtros" role="group" aria-label="Filtrar por año"></div>
         <div id="galeriaTimeline" class="timeline-wrapper"></div>
       </div>
     </section>
@@ -401,11 +408,11 @@
     </div>
   </div>
 
-  <!-- LIGHTBOX DE LA GALERÍA PÚBLICA -->
-  <div id="galeriaLightbox" class="galeria-lightbox" style="display:none;" onclick="cerrarLightboxGaleria(event)">
+  <!-- LIGHTBOX DE LA GALERÍA PÚBLICA (sin filtros visuales) -->
+  <div id="galeriaLightbox" class="galeria-lightbox" style="display:none;" role="dialog" aria-modal="true" aria-label="Vista ampliada de fotografía" onclick="cerrarLightboxGaleria(event)">
     <div class="lightbox-box" onclick="event.stopPropagation()">
-      <button type="button" class="lightbox-close" onclick="cerrarLightboxGaleria()">&times;</button>
-      <img id="lightboxImg" src="" alt="">
+      <button type="button" class="lightbox-close" onclick="cerrarLightboxGaleria()" aria-label="Cerrar">&times;</button>
+      <img id="lightboxImg" src="" alt="" decoding="async">
       <div class="lightbox-meta">
         <div>
           <h3 id="lightboxTitulo"></h3>
@@ -414,7 +421,7 @@
         <div class="lightbox-actions">
           <button type="button" class="nav-btn" onclick="navegarLightboxGaleria(-1)">⬅ Anterior</button>
           <button type="button" class="nav-btn" onclick="navegarLightboxGaleria(1)">Siguiente ➡</button>
-          <button type="button" id="lightboxDescargarBtn" class="gold-btn">Descargar foto</button>
+          <button type="button" id="lightboxDescargarBtn" class="gold-btn">Descargar original</button>
         </div>
       </div>
     </div>
