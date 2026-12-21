@@ -196,7 +196,12 @@ function ajustarEscalaCancionMovil() {
     const baseDesktopPx = parseFontSizeToPx(page.dataset.desktopFontSize, 14);
     const cols = containerCols(page);
     const lines = Array.from(page.querySelectorAll('.song-line'));
-    const availableWidth = page.clientWidth - 8;
+
+    // Ancho real útil de la columna deslizable descontando su padding horizontal
+    const computedStyle = getComputedStyle(page);
+    const padX = (parseFloat(computedStyle.paddingLeft) || 0) + (parseFloat(computedStyle.paddingRight) || 0);
+    const baseWidth = page.clientWidth || page.parentElement?.clientWidth || window.innerWidth;
+    const availableWidth = baseWidth - padX - 6;
 
     // Restablece variable base para CSS clamp()
     page.style.setProperty('--base-font', `${baseDesktopPx}px`);
@@ -1222,4 +1227,4 @@ window.addEventListener('resize', ajustarEscalaCancionMovil);
 window.addEventListener('orientationchange', () => {
   setTimeout(ajustarEscalaCancionMovil, 150);
 });
-```[cite: 27]
+```[cite: 13]
