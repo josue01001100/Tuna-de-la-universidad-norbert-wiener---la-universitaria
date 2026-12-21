@@ -77,6 +77,10 @@ function switchTab(tabId) {
     if (typeof renderROACards === 'function') {
         renderROACards();
     }
+
+    if (tabId === 'galeria' && galeriaItems.length === 0) {
+        cargarGaleriaPublica();
+    }
     
     // Inicializar el creador si entran a admin
     if (tabId === 'admin') {
@@ -341,6 +345,155 @@ function filterROACards() {
     card.style.display = textContent.includes(filter) ? 'flex' : 'none';
   });
 }
+
+// ==========================================
+// GALERÍA PÚBLICA · LÍNEA DE TIEMPO Y DESCARGA (SIN FILTROS)
+// ==========================================
+let galeriaItems = [];
+let filtroGaleriaActivo = 'todos';
+let lightboxIndex = -1;
+
+async function cargarGaleriaPublica() {
+  const timeline = document.getElementById('galeriaTimeline');
+  if (!timeline) return;
+
+  try {
+    const resp = await fetch('./galeria/galeria-publica.json');
+    if (!resp.ok) throw new Error('No se pudo cargar galeria-publica.json');
+    const data = await resp.json();
+
+    galeriaItems = (Array.isArray(data) ? data : [])
+      .filter(item => item.epoca !== 'ascensos' && item.tipo !== 'ascenso')
+      .sort((a, b) => String(b.fecha || '').localeCompare(String(a.fecha || '')));
+
+    renderizarFiltrosGaleria();
+    renderizarTimelineGaleria();
+  } catch (err) {
+    console.error('Error al cargar la galería pública:', err);
+    timeline.innerHTML = '<p style="color:#ff6b6b;">No se pudo cargar la galería pública.</p>';
+  }
+}
+
+function renderizarFiltrosGaleria() {
+  const cont = document.getElementById('galeriaFiltros');
+  if (!cont) return;
+
+  const anios = ['todos', ...new Set(galeriaItems.map(i => i.anio).filter(Boolean))];
+  cont.innerHTML = anios.map(anio => `
+    <button type="button" class="galeria-filter-btn ${filtroGaleriaActivo === anio ? 'active' : ''}" onclick="filtrarGaleria('${anio}')">
+      ${anio === 'todos' ? 'Todo' : anio}
+    </button>
+  `).join('');
+}
+
+function filtrarGaleria(anio) {
+  filtroGaleriaActivo = anio;
+  renderizarFiltrosGaleria();
+  renderizarTimelineGaleria();
+}
+
+function renderizarTimelineGaleria() {
+  const timeline = document.getElementById('galeriaTimeline');
+  if (!timeline) return;
+
+  const visibles = filtroGaleriaActivo === 'todos'
+    ? galeriaItems
+    : galeriaItems.filter(i => i.anio === filtroGaleriaActivo);
+
+  if (!visibles.length) {
+    timeline.innerHTML = '<p>No hay fotos para este filtro.</p>';
+    return;
+  }
+
+  const grupos = new Map();
+  visibles.forEach(item => {
+    const clave = item.etiquetaFecha || item.fecha || 'Sin fecha';
+    if (!grupos.has(clave)) grupos.set(clave, []);
+    grupos.get(clave).push(item);
+  });
+
+  let html = '';
+  grupos.forEach((items, fechaLabel) => {
+    html += `<div class="timeline-group"><div class="timeline-date-node">${fechaLabel}</div><div class="timeline-cards-grid">`;
+    items.forEach(item => {
+      const idxReal = galeriaItems.findIndex(x => x.id === item.id);
+      html += `
+        <article class="timeline-photo-card">
+          <img src="${item.src}" alt="${item.titulo}" loading="lazy" onclick="abrirLightboxGaleria(${idxReal})">
+          <div class="timeline-photo-footer">
+            <div>
+              <strong>${item.titulo}</strong><br>
+              <small>${item.lugar || ''}</small>
+            </div>
+            <button type="button" class="btn-descargar-foto" onclick="descargarFotoGaleriaPorId('${item.id}')">Descargar</button>
+          </div>
+        </article>`;
+    });
+    html += '</div></div>';
+  });
+
+  timeline.innerHTML = html;
+}
+
+async function descargarFotoGaleria(item) {
+  if (!item) return;
+  const nombreArchivo = item.archivoDescarga || `${item.fecha || 'tuna'}-${item.id || 'foto'}.jpg`;
+  try {
+    const resp = await fetch(item.src);
+    if (!resp.ok) throw new Error('Error al obtener imagen');
+    const blob = await resp.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = nombreArchivo;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  } catch (_) {
+    window.open(item.src, '_blank', 'noopener,noreferrer');
+  }
+}
+
+function descargarFotoGaleriaPorId(id) {
+  const item = galeriaItems.find(x => x.id === id);
+  descargarFotoGaleria(item);
+}
+
+function abrirLightboxGaleria(index) {
+  if (index < 0 || index >= galeriaItems.length) return;
+  lightboxIndex = index;
+  const item = galeriaItems[index];
+  const modal = document.getElementById('galeriaLightbox');
+  if (!modal) return;
+
+  document.getElementById('lightboxImg').src = item.src;
+  document.getElementById('lightboxImg').alt = item.titulo || '';
+  document.getElementById('lightboxTitulo').textContent = item.titulo || '';
+  document.getElementById('lightboxDetalle').textContent = `${item.etiquetaFecha || item.fecha || ''} · ${item.lugar || ''}`;
+  document.getElementById('lightboxDescargarBtn').onclick = () => descargarFotoGaleria(item);
+  modal.style.display = 'flex';
+}
+
+function cerrarLightboxGaleria(event) {
+  if (event && event.target !== event.currentTarget) return;
+  const modal = document.getElementById('galeriaLightbox');
+  if (modal) modal.style.display = 'none';
+}
+
+function navegarLightboxGaleria(delta) {
+  if (!galeriaItems.length) return;
+  const next = (lightboxIndex + delta + galeriaItems.length) % galeriaItems.length;
+  abrirLightboxGaleria(next);
+}
+
+document.addEventListener('keydown', (event) => {
+  const modal = document.getElementById('galeriaLightbox');
+  if (!modal || modal.style.display !== 'flex') return;
+  if (event.key === 'Escape') cerrarLightboxGaleria();
+  if (event.key === 'ArrowLeft') navegarLightboxGaleria(-1);
+  if (event.key === 'ArrowRight') navegarLightboxGaleria(1);
+});
 
 // Sistema de Trivia
 let questions = [];
@@ -943,6 +1096,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   cargarCancionesAlIniciar();
   cargarIndiceCanciones();
+  cargarGaleriaPublica();
   if (typeof loadQuiz === 'function') {
     loadQuiz();
   }
@@ -1212,6 +1366,12 @@ window.insertarAcordeEnCursor = insertarAcordeEnCursor;
 window.insertarSaltoColumna = insertarSaltoColumna;
 window.guardarNuevaCancion = guardarNuevaCancion;
 window.filterROACards = filterROACards;
+window.cargarGaleriaPublica = cargarGaleriaPublica;
+window.filtrarGaleria = filtrarGaleria;
+window.descargarFotoGaleriaPorId = descargarFotoGaleriaPorId;
+window.abrirLightboxGaleria = abrirLightboxGaleria;
+window.cerrarLightboxGaleria = cerrarLightboxGaleria;
+window.navegarLightboxGaleria = navegarLightboxGaleria;
 window.actualizarTrasteInicial = actualizarTrasteInicial;
 window.manejarClicPunto = manejarClicPunto;
 window.limpiarDiapasonBuilder = limpiarDiapasonBuilder;
