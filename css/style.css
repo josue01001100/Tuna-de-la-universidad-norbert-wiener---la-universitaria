@@ -571,6 +571,15 @@ body {
 /* ==========================================================================
    Galería Pública · Línea de Tiempo y Lightbox (sin filtros de imagen)
    ========================================================================== */
+.galeria-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 0.75rem;
+}
+
 .galeria-filtros {
   display: flex;
   flex-wrap: wrap;
@@ -640,12 +649,19 @@ body {
   border-color: var(--gold-accent);
 }
 
+.timeline-photo-card img,
+.lightbox-box img {
+  filter: none !important;
+  -webkit-filter: none !important;
+}
+
 .timeline-photo-card img {
   width: 100%;
   height: 185px;
   object-fit: cover;
   cursor: pointer;
   display: block;
+  background: rgba(255, 255, 255, 0.04);
 }
 
 .timeline-photo-footer {
@@ -654,6 +670,10 @@ body {
   justify-content: space-between;
   align-items: center;
   gap: 8px;
+}
+
+.timeline-photo-footer small {
+  color: var(--text-muted);
 }
 
 .btn-descargar-foto {
@@ -700,6 +720,7 @@ body {
   object-fit: contain;
   border-radius: 6px;
   display: block;
+  background: #000;
 }
 
 .lightbox-close {
