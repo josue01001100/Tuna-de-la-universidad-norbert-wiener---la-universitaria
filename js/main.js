@@ -1219,4 +1219,3 @@ window.addEventListener('resize', ajustarEscalaCancionMovil);
 window.addEventListener('orientationchange', () => {
   setTimeout(ajustarEscalaCancionMovil, 150);
 });
-si
