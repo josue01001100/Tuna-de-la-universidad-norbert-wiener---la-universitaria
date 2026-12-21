@@ -105,6 +105,7 @@
       <button class="nav-btn" onclick="switchTab('tutoriales')">Tutoriales</button>
       <button class="nav-btn" onclick="switchTab('decalogo')">Decálogo</button>
       <button class="nav-btn" onclick="switchTab('roa')">ROA</button>
+      <button class="nav-btn" onclick="switchTab('galeria')">Galería</button>
       <button class="nav-btn" onclick="switchTab('minijuegos')">Minijuegos</button>
       <button class="nav-btn" onclick="solicitarAccesoAdmin()">Admin</button>
     </nav>
@@ -288,6 +289,11 @@
             <h3>Real Orden de Ascenso</h3>
             <p>conoce un poco de nuestros tunos.</p>
           </div>
+          <div class="quick-card" onclick="switchTab('galeria')">
+            <span class="icon"></span>
+            <h3>Galería</h3>
+            <p>Revive y descarga nuestras tocadas y momentos históricos.</p>
+          </div>
           <div class="quick-card" onclick="switchTab('minijuegos')">
             <span class="icon"></span>
             <h3>Minijuegos</h3>
@@ -298,22 +304,22 @@
     </section>
 
     <!-- SECCIÓN: CANCIONERO Y ACORDES -->
-<section id="cancionero" class="tab-content">
-  <div class="section-card">
-    <h2>Cancionero & Transcripciones</h2>
-    <p>Busca cualquier canción y despliega los acordes para guitarra, laúd o bandurria.</p>
-    
-    <div class="search-bar">
-      <input type="text" id="songSearch" placeholder="🔍 Buscar por nombre de canción..." onkeyup="filterSongs()">
-    </div>
+    <section id="cancionero" class="tab-content">
+      <div class="section-card">
+        <h2>Cancionero & Transcripciones</h2>
+        <p>Busca cualquier canción y despliega los acordes para guitarra, laúd o bandurria.</p>
+        
+        <div class="search-bar">
+          <input type="text" id="songSearch" placeholder="🔍 Buscar por nombre de canción..." onkeyup="filterSongs()">
+        </div>
 
-    <!-- Aquí aparecerá la lista o la canción seleccionada -->
-    <div id="contenedor-cancionero" class="song-list">
-      <!-- Se carga automáticamente por JavaScript -->
-    </div>
+        <!-- Aquí aparecerá la lista o la canción seleccionada -->
+        <div id="contenedor-cancionero" class="song-list">
+          <!-- Se carga automáticamente por JavaScript -->
+        </div>
 
-  </div>
-</section>
+      </div>
+    </section>
 
     <!-- SECCIÓN: DECÁLOGO -->
     <section id="decalogo" class="tab-content">
@@ -351,6 +357,21 @@
         <div id="roaCardsContainer" class="roa-grid"></div>
       </div>
     </section>
+
+    <!-- SECCIÓN: GALERÍA PÚBLICA (Línea de Tiempo y Descarga) -->
+    <section id="galeria" class="tab-content">
+      <div class="section-card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+          <div>
+            <h2>Galería Pública · Línea de Tiempo</h2>
+            <p class="subtitle">Tocadas, ensayos y momentos históricos (sin registros de ascenso).</p>
+          </div>
+          <button type="button" class="gold-btn" onclick="toggleSepiaGaleria()">Modo archivo sepia</button>
+        </div>
+        <div id="galeriaFiltros" class="galeria-filtros"></div>
+        <div id="galeriaTimeline" class="timeline-wrapper"></div>
+      </div>
+    </section>
     
     <!-- SECCIÓN: MINIJUEGOS -->
     <section id="minijuegos" class="tab-content">
@@ -377,6 +398,25 @@
       </div>
       <p id="modalChordDesc" style="color:#ccc; font-size:0.85rem; margin-bottom:15px;"></p>
       <button type="button" onclick="cerrarModalAcorde()" style="background:#d4af37; color:#1a1025; border:none; padding:8px 20px; font-weight:bold; border-radius:4px; cursor:pointer;">Cerrar</button>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX DE LA GALERÍA PÚBLICA -->
+  <div id="galeriaLightbox" class="galeria-lightbox" style="display:none;" onclick="cerrarLightboxGaleria(event)">
+    <div class="lightbox-box" onclick="event.stopPropagation()">
+      <button type="button" class="lightbox-close" onclick="cerrarLightboxGaleria()">&times;</button>
+      <img id="lightboxImg" src="" alt="">
+      <div class="lightbox-meta">
+        <div>
+          <h3 id="lightboxTitulo"></h3>
+          <p id="lightboxDetalle"></p>
+        </div>
+        <div class="lightbox-actions">
+          <button type="button" class="nav-btn" onclick="navegarLightboxGaleria(-1)">⬅ Anterior</button>
+          <button type="button" class="nav-btn" onclick="navegarLightboxGaleria(1)">Siguiente ➡</button>
+          <button type="button" id="lightboxDescargarBtn" class="gold-btn">Descargar foto</button>
+        </div>
+      </div>
     </div>
   </div>
 
