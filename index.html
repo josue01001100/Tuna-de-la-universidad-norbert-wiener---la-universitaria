@@ -13,6 +13,9 @@
   <!-- Archivo de Estilos -->
   <link rel="stylesheet" href="css/style.css">
 
+  <!-- JSZip para descarga múltiple en ZIP desde Galería -->
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer></script>
+
   <style>
     /* Estilos fijos para la alineación precisa de Acorde/Sílaba */
     .song-chords-container {
@@ -209,6 +212,20 @@
         </div>
       </div>
 
+      <!-- SECCIÓN: AUDITORÍA DE GALERÍA (DUPLICADOS / FALTANTES) -->
+      <div style="margin-top: 2.5rem; background: rgba(26, 16, 37, 0.92); border: 1px solid rgba(212, 175, 55, 0.55); border-radius: 12px; padding: 1.4rem;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:0.8rem;">
+          <div>
+            <h3 style="font-family:'Cinzel', serif; color:#d4af37; margin:0;">🩺 Auditoría de Galería Pública</h3>
+            <p style="color:#aaa; font-size:0.88rem; margin:4px 0 0;">Detecta rutas duplicadas, imágenes faltantes o miniaturas rotas en <code>galeria-publica.json</code>.</p>
+          </div>
+          <button type="button" class="gold-btn" style="padding:8px 14px; font-size:0.88rem;" onclick="auditarGaleriaAdmin()">Ejecutar revisión</button>
+        </div>
+        <div id="adminGaleriaAuditResult" class="admin-audit-box">
+          <span style="color:#888; font-size:0.85rem;">Aún no se ha ejecutado la auditoría.</span>
+        </div>
+      </div>
+
       <!-- SECCIÓN: CREADOR MASIVO DE ACORDES SVG -->
       <div style="margin-top: 3rem; background: rgba(26, 16, 37, 0.95); border: 2px solid #d4af37; border-radius: 12px; padding: 1.5rem;">
         <h3 style="font-family: 'Cinzel', serif; color: #d4af37; font-size: 1.4rem; margin-bottom: 0.5rem;">🎸 Creador Masivo de Biblioteca de Acordes</h3>
@@ -366,17 +383,41 @@
       </div>
     </section>
 
-    <!-- SECCIÓN: GALERÍA PÚBLICA (Línea de Tiempo y Descarga) -->
+    <!-- SECCIÓN: GALERÍA PÚBLICA (Archivo Interactivo) -->
     <section id="galeria" class="tab-content">
       <div class="section-card">
-        <div class="galeria-header" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+        <div class="galeria-header">
           <div>
-            <h2>Galería Pública · Línea de Tiempo</h2>
-            <p class="subtitle">registro de cada evento.</p>
+            <h2>Galería Pública · Archivo de Rondas</h2>
+            <p class="subtitle">registro ordenado por época, evento y secuencia.</p>
+          </div>
+          <div class="galeria-toolbar-actions">
+            <button type="button" id="btnModoContactSheet" class="galeria-tool-btn" onclick="toggleModoContactSheet()">▦ Contact Sheet</button>
+            <button type="button" id="btnFiltroFavoritos" class="galeria-tool-btn" onclick="toggleFiltroFavoritosGaleria()">★ Carpeta (<span id="galeriaFavCount">0</span>)</button>
+            <button type="button" class="galeria-tool-btn" onclick="abrirComparadorEpocas()">⚖ Antes / Después</button>
+            <button type="button" id="btnOfflineGaleria" class="galeria-tool-btn" onclick="guardarGaleriaOffline()">⬇ Offline</button>
           </div>
         </div>
+
+        <!-- Filtros por año/época + búsqueda combinada + chips -->
         <div id="galeriaFiltros" class="galeria-filtros" role="group" aria-label="Filtrar por año"></div>
-        <div id="galeriaTimeline" class="timeline-wrapper"></div>
+        <div id="galeriaChips" class="galeria-chips" aria-label="Etiquetas rápidas"></div>
+
+        <!-- Layout con Scrubber lateral + Línea de tiempo -->
+        <div class="galeria-layout">
+          <aside id="galeriaScrubber" class="galeria-scrubber" aria-label="Mapa de ráfagas por evento"></aside>
+          <div id="galeriaTimeline" class="timeline-wrapper"></div>
+        </div>
+      </div>
+
+      <!-- Barra flotante de selección múltiple / ZIP -->
+      <div id="galeriaSelectionBar" class="galeria-selection-bar" style="display:none;">
+        <span><strong id="galeriaSelectedCount">0</strong> seleccionadas</span>
+        <div class="galeria-selection-actions">
+          <button type="button" class="gold-btn" style="padding:7px 14px; font-size:0.82rem;" onclick="descargarSeleccionadasZIP()">📦 Descargar ZIP</button>
+          <button type="button" class="nav-btn" onclick="copiarSeleccionFavoritos()">🔗 Copiar selección</button>
+          <button type="button" class="nav-btn" onclick="limpiarSeleccionGaleria()">Limpiar</button>
+        </div>
       </div>
     </section>
     
@@ -408,21 +449,90 @@
     </div>
   </div>
 
-  <!-- LIGHTBOX DE LA GALERÍA PÚBLICA (sin filtros visuales) -->
+  <!-- LIGHTBOX DE LA GALERÍA PÚBLICA CON PERGAMINO LATERAL, ZOOM Y RONDA EN VIVO -->
   <div id="galeriaLightbox" class="galeria-lightbox" style="display:none;" role="dialog" aria-modal="true" aria-label="Vista ampliada de fotografía" onclick="cerrarLightboxGaleria(event)">
-    <div class="lightbox-box" onclick="event.stopPropagation()">
+    <div id="lightboxBox" class="lightbox-box" onclick="event.stopPropagation()">
       <button type="button" class="lightbox-close" onclick="cerrarLightboxGaleria()" aria-label="Cerrar">&times;</button>
-      <img id="lightboxImg" src="" alt="" decoding="async">
+
+      <div class="lightbox-stage">
+        <div id="lightboxMedia" class="lightbox-media">
+          <img id="lightboxImg" src="" alt="" decoding="async">
+        </div>
+
+        <!-- Pergamino lateral desplegable -->
+        <aside id="lightboxPergamino" class="lightbox-pergamino" aria-hidden="true">
+          <div class="pergamino-inner">
+            <div class="pergamino-header">
+              <span class="pergamino-seal">✦</span>
+              <h3 id="pergaminoTitulo">Crónica de la toma</h3>
+              <span class="pergamino-seal">✦</span>
+            </div>
+            <p id="pergaminoMeta" class="pergamino-meta"></p>
+
+            <div class="pergamino-section">
+              <h4>Descripción</h4>
+              <p id="pergaminoDesc" class="pergamino-text"></p>
+            </div>
+
+            <div id="pergaminoTunosWrap" class="pergamino-section" style="display:none;">
+              <h4>Tunos presentes</h4>
+              <div id="pergaminoTunos" class="pergamino-chips"></div>
+            </div>
+
+            <div id="pergaminoCancionesWrap" class="pergamino-section" style="display:none;">
+              <h4>Banda sonora del evento</h4>
+              <div id="pergaminoCanciones" class="pergamino-chips"></div>
+            </div>
+
+            <div id="pergaminoNotaWrap" class="pergamino-section" style="display:none;">
+              <h4>Nota de archivo</h4>
+              <p id="pergaminoNota" class="pergamino-text pergamino-italic"></p>
+            </div>
+          </div>
+        </aside>
+      </div>
+
       <div class="lightbox-meta">
         <div>
           <h3 id="lightboxTitulo"></h3>
           <p id="lightboxDetalle"></p>
         </div>
         <div class="lightbox-actions">
+          <button type="button" id="btnTogglePergamino" class="nav-btn pergamino-btn" onclick="togglePergaminoLightbox()">📜 Crónica</button>
+          <button type="button" id="btnRondaVivo" class="nav-btn" onclick="toggleRondaEnVivo()">▶ Ronda en vivo</button>
+          <button type="button" class="nav-btn" onclick="resetZoomLightbox()">🔍 1x</button>
+          <button type="button" class="nav-btn" onclick="copiarEnlaceFotoActual()">🔗 Enlace</button>
+          <button type="button" class="nav-btn" onclick="reportarEtiquetaFotoActual()">🏷 Etiquetar</button>
           <button type="button" class="nav-btn" onclick="navegarLightboxGaleria(-1)">⬅ Anterior</button>
           <button type="button" class="nav-btn" onclick="navegarLightboxGaleria(1)">Siguiente ➡</button>
-          <button type="button" id="lightboxDescargarBtn" class="gold-btn">Descargar original</button>
+          <select id="lightboxCalidadDescarga" class="galeria-select-calidad" title="Calidad de descarga">
+            <option value="original">Original</option>
+            <option value="web">Web ligera</option>
+            <option value="postal">Postal Tuna</option>
+          </select>
+          <button type="button" id="lightboxDescargarBtn" class="gold-btn">Descargar</button>
         </div>
+      </div>
+
+      <div id="lightboxFilmstrip" class="lightbox-filmstrip" aria-label="Tira de miniaturas"></div>
+    </div>
+  </div>
+
+  <!-- COMPARADOR ANTES Y DESPUÉS DE ÉPOCAS -->
+  <div id="comparadorModal" class="galeria-lightbox" style="display:none;" role="dialog" aria-modal="true" aria-label="Comparador Antes y Después" onclick="cerrarComparadorEpocas(event)">
+    <div class="lightbox-box comparador-box" onclick="event.stopPropagation()">
+      <button type="button" class="lightbox-close" onclick="cerrarComparadorEpocas()" aria-label="Cerrar">&times;</button>
+      <h3 style="font-family:'Cinzel', serif; color:var(--gold-accent); margin-bottom:10px;">⚖ Comparador de Épocas</h3>
+      <div class="comparador-selectores">
+        <select id="compFotoA" onchange="actualizarComparadorEpocas()"></select>
+        <select id="compFotoB" onchange="actualizarComparadorEpocas()"></select>
+      </div>
+      <div id="comparadorStage" class="comparador-stage">
+        <img id="compImgB" src="" alt="Foto B">
+        <div id="compClipWrap" class="comparador-clip-wrap" style="width:50%;">
+          <img id="compImgA" src="" alt="Foto A">
+        </div>
+        <input id="compSlider" type="range" min="0" max="100" value="50" oninput="actualizarSliderComparador(this.value)" aria-label="Deslizador de comparación">
       </div>
     </div>
   </div>
