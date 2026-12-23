@@ -28,10 +28,10 @@ const roaData = [
   { num: 16, nombre: "Orlando de Jesús Bedoya Morro", mote: "Camarada", profesion: "Medicina Humana", anio: "2019", padrino: "Cucho", testigo: "Lopez", fecha: "-", hora: "-", lugar: "-", foto: "./assets/camarada.jpg" },
   { num: 17, nombre: "Miguel Angel Corsino Cana", mote: "Olaf", profesion: "Derecho y Ciencias Políticas", anio: "2022", padrino: "Nobita", testigo: "Quimico", fecha: "-", hora: "-", lugar: "-", foto: "./assets/olaf.jpg" },
   { num: 18, nombre: "Albaro Gerardo Yupa Ortega", mote: "Baljeet", profesion: "Medicina Humana", anio: "2022", padrino: "Nobita", testigo: "Centella", fecha: "-", hora: "-", lugar: "-", foto: "./assets/baljeet.jpg" },
-  { num: 19, nombre: "Gustavo Franco Rubina Medina", mote: "Largo Adams", profesion: "Psicología", anio: "2023", padrino: "Nobita", testigo: "Centella", fecha: "10 de diciembre", hora: "02:00 am", lugar: "Pueblito Boyacense, Duitama, Colombia", foto: "./assets/Largo.jpg"},
-  { num: 20, nombre: "Jaime Arturo Pacheco Retamozo", mote: "Charlie Brown", profesion: "Contabilidad y Auditoría", anio: "2024", padrino: "Largo", testigo: "Cucho", fecha: "29 de junio", hora: "-", lugar: "Parque militar Francisco Bolognesi, Pueblo Libre, Perú", foto: "./assets/charlie-brown.jpg"},
-  { num: 21, nombre: "Jose Andres Quispe Abanto", mote: "Flan", profesion: "Enfermería", anio: "2024", padrino: "Quimico", testigo: "Cucho", fecha: "29 de junio", hora: "-", lugar: "Plaza Bolívar, Pueblo Libre, Perú", foto: "./assets/flan.jpg"},
-  { num: 22, nombre: "Carlos Antonio Loayza Prado", mote: "Kbooms", profesion: "Medicina Humana", anio: "2024", padrino: "Olaf", testigo: "Nobita", fecha: "29 de junio", hora: "-", lugar: "Plaza Bolívar, Pueblo Libre, Perú", foto: "./assets/kbooms.jpg"},
+  { num: 19, nombre: "Gustavo Franco Rubina Medina", mote: "Largo Adams", profesion: "Psicología", anio: "2023", padrino: "Nobita", testigo: "Centella", fecha: "10 de diciembre", hora: "02:00 am", lugar: "Pueblito Boyacense, Duitama, Colombia", foto: "./assets/Largo.jpg" },
+  { num: 20, nombre: "Jaime Arturo Pacheco Retamozo", mote: "Charlie Brown", profesion: "Contabilidad y Auditoría", anio: "2024", padrino: "Largo", testigo: "Cucho", fecha: "29 de junio", hora: "-", lugar: "Parque militar Francisco Bolognesi, Pueblo Libre, Perú", foto: "./assets/charlie-brown.jpg" },
+  { num: 21, nombre: "Jose Andres Quispe Abanto", mote: "Flan", profesion: "Enfermería", anio: "2024", padrino: "Quimico", testigo: "Cucho", fecha: "29 de junio", hora: "-", lugar: "Plaza Bolívar, Pueblo Libre, Perú", foto: "./assets/flan.jpg" },
+  { num: 22, nombre: "Carlos Antonio Loayza Prado", mote: "Kbooms", profesion: "Medicina Humana", anio: "2024", padrino: "Olaf", testigo: "Nobita", fecha: "29 de junio", hora: "-", lugar: "Plaza Bolívar, Pueblo Libre, Perú", foto: "./assets/kbooms.jpg" },
   { num: 23, nombre: "Joseph Elí Victor Carmen Rodriguez", mote: "jackie chan", profesion: "Medicina Humana", anio: "2026", padrino: "nobita", testigo: "rex", fecha: "11 de septiembre de 2026", hora: "7:30 pm", lugar: "Plaza de San Blas, Cusco, Perú", foto: "./assets/jackie-chu.jpg" },
   { num: 24, nombre: "Josué Luis Sánchez Hurtado", mote: "Messi", profesion: "Medicina Humana", anio: "2026", padrino: "Químico", testigo: "Jackie Chan", fecha: "12 de Diciembre de 2026", hora: "11:15 pm", lugar: "Parque José Del Carmen Marín Arista, la molina", foto: "./assets/" },
   { num: 25, nombre: "Jesus Adrian Durand Huamaní", mote: "Hormiga", profesion: "Ingenieria Industrial", anio: "2026", padrino: "nobita", testigo: "rex", fecha: "12 de Diciembre de 2026", hora: "11:30 pm", lugar: "Parque José Del Carmen Marín Arista, la molina", foto: "./assets/" },
@@ -58,42 +58,42 @@ const decalogoData = {
 
 // Navegación por pestañas
 function switchTab(tabId) {
-    const allTabs = document.querySelectorAll('.tab-content');
-    allTabs.forEach(tab => tab.classList.remove('active'));
-    
-    const allButtons = document.querySelectorAll('.nav-btn');
-    allButtons.forEach(btn => btn.classList.remove('active'));
+  const allTabs = document.querySelectorAll('.tab-content');
+  allTabs.forEach(tab => tab.classList.remove('active'));
 
-    const selectedTab = document.getElementById(tabId);
-    if (selectedTab) {
-        selectedTab.classList.add('active');
-    }
+  const allButtons = document.querySelectorAll('.nav-btn');
+  allButtons.forEach(btn => btn.classList.remove('active'));
 
-    const navBtnToActivate =
-      document.querySelector(`.nav-btn[data-tab="${tabId}"]`) ||
-      document.querySelector(`.nav-btn[onclick*="${tabId}"]`);
-    if (navBtnToActivate) {
-        navBtnToActivate.classList.add('active');
-    }
+  const selectedTab = document.getElementById(tabId);
+  if (selectedTab) {
+    selectedTab.classList.add('active');
+  }
 
-    if (typeof renderROACards === 'function') {
-        renderROACards();
-    }
+  const navBtnToActivate =
+    document.querySelector(`.nav-btn[data-tab="${tabId}"]`) ||
+    document.querySelector(`.nav-btn[onclick*="${tabId}"]`);
+  if (navBtnToActivate) {
+    navBtnToActivate.classList.add('active');
+  }
 
-    if (tabId === 'galeria' && galeriaItems.length === 0) {
-        cargarGaleriaPublica();
-    }
-    
-    if (tabId === 'admin') {
-        inicializarCreadorAcordes();
-        requestAnimationFrame(() => ajustarEscalaCancionMovil());
-    }
+  if (typeof renderROACards === 'function') {
+    renderROACards();
+  }
 
-    if (tabId === 'cancionero') {
-        requestAnimationFrame(() => ajustarEscalaCancionMovil());
-    }
+  if (tabId === 'galeria' && galeriaItems.length === 0) {
+    cargarGaleriaPublica();
+  }
 
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (tabId === 'admin') {
+    inicializarCreadorAcordes();
+    requestAnimationFrame(() => ajustarEscalaCancionMovil());
+  }
+
+  if (tabId === 'cancionero') {
+    requestAnimationFrame(() => ajustarEscalaCancionMovil());
+  }
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 // Filtro inteligente para el Cancionero (Busca por título, género o compás)
@@ -101,9 +101,9 @@ function filterSongs() {
   const input = document.getElementById('songSearch');
   if (!input) return;
   const filter = input.value.toLowerCase().trim();
-  
+
   const botonesCanciones = document.querySelectorAll('#contenedor-cancionero .song-index-btn');
-  
+
   if (botonesCanciones.length > 0) {
     botonesCanciones.forEach(btn => {
       const datosBusqueda = btn.getAttribute('data-search') || '';
@@ -118,24 +118,27 @@ function filterSongs() {
   }
 }
 
+let indiceCancionesCache = [];
+
 // 1. Cargar la lista desde el indice.json incluyendo género y compás
-async function cargarIndiceCanciones() {
+async function cargarIndiceCanciones(archivoObjetivo = null) {
   const container = document.getElementById('contenedor-cancionero');
   if (!container) return;
 
   try {
     const respuesta = await fetch('canciones/indice.json');
     if (!respuesta.ok) throw new Error("No se pudo cargar el índice de canciones.");
-    
+
     const listaCanciones = await respuesta.json();
-    
+    indiceCancionesCache = Array.isArray(listaCanciones) ? listaCanciones : [];
+
     let htmlLista = '<div style="display: flex; flex-direction: column; gap: 12px; margin-top: 15px;">';
-    
-    listaCanciones.forEach(song => {
+
+    indiceCancionesCache.forEach(song => {
       const textoBusqueda = `${song.titulo} ${song.tipo || ''} ${song.compas || ''}`.toLowerCase();
-      
+
       htmlLista += `
-        <button onclick="cargarCancion('${song.archivo}')" class="song-index-btn" data-search="${textoBusqueda}" style="
+        <button onclick="cargarCancion('${song.archivo}')" class="song-index-btn" data-search="${escaparHtml(textoBusqueda)}" style="
           display: flex;
           justify-content: space-between;
           align-items: center;
@@ -154,14 +157,17 @@ async function cargarIndiceCanciones() {
         " onmouseover="this.style.background='linear-gradient(135deg, rgba(45, 30, 55, 0.95), rgba(60, 40, 75, 0.9))'; this.style.borderColor='#d4af37'; this.style.color='#fff';" 
            onmouseout="this.style.background='linear-gradient(135deg, rgba(20, 15, 25, 0.95), rgba(35, 25, 45, 0.9))'; this.style.borderColor='rgba(212, 175, 55, 0.4)'; this.style.color='#e5c158';">
           
-          <span> ${song.titulo}</span>
-          ${song.tipo ? `<span style="font-size: 0.8rem; opacity: 0.8; background: rgba(212, 175, 55, 0.15); padding: 3px 8px; border-radius: 10px; border: 1px solid rgba(212,175,55,0.3);">${song.tipo} ${song.compas ? '(' + song.compas + ')' : ''}</span>` : ''}
+          <span> ${escaparHtml(song.titulo)}</span>
+          ${song.tipo ? `<span style="font-size: 0.8rem; opacity: 0.8; background: rgba(212, 175, 55, 0.15); padding: 3px 8px; border-radius: 10px; border: 1px solid rgba(212,175,55,0.3);">${escaparHtml(song.tipo)} ${song.compas ? '(' + escaparHtml(song.compas) + ')' : ''}</span>` : ''}
         </button>`;
     });
-    
+
     htmlLista += '</div>';
     container.innerHTML = htmlLista;
 
+    if (archivoObjetivo) {
+      await cargarCancion(archivoObjetivo);
+    }
   } catch (error) {
     console.error("Error:", error);
     container.innerHTML = '<p style="color: #ff6b6b; text-align: center; font-family: Cinzel, serif;">Error al cargar las canciones del cancionero.</p>';
@@ -181,7 +187,7 @@ function parseFontSizeToPx(valor, fallbackPx = 14) {
   return num;
 }
 
-// Escala proporcionalmente CUALQUIER canción (dinámica, estática o vista previa) en PC y móvil
+// Escala proporcionalmente CUALQUIER canción en PC y móvil
 function ajustarEscalaCancionMovil() {
   const pages = document.querySelectorAll(
     '#contenedor-cancionero .song-page, #cancionero .song-page, #livePreviewContainer .song-page'
@@ -270,25 +276,30 @@ async function cargarCancion(nombreArchivo) {
   try {
     const respuesta = await fetch(`canciones/${nombreArchivo}`);
     if (!respuesta.ok) throw new Error("No se pudo cargar el archivo de la canción.");
-    
+
     const contenidoHtml = await respuesta.text();
-    
+
     container.innerHTML = `
       <button onclick="cargarIndiceCanciones()" style="margin-bottom: 15px; padding: 8px 15px; background: #c0392b; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">
         ⬅ Volver a la lista de canciones
       </button>
       ${contenidoHtml}
     `;
-    
+
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
     requestAnimationFrame(() => {
       ajustarEscalaCancionMovil();
     });
-
-  } catch(error) {
+  } catch (error) {
     console.error("Error al cargar la canción:", error);
   }
+}
+
+function irACancioneroConArchivo(archivo) {
+  cerrarLightboxGaleria();
+  switchTab('cancionero');
+  cargarIndiceCanciones(archivo);
 }
 
 // Renderizar Tarjetas ROA
@@ -300,11 +311,11 @@ function renderROACards() {
     const card = document.createElement('div');
     card.className = 'roa-card';
     card.setAttribute('data-roa', tuno.num);
-    
+
     if (tuno.foto) {
       card.style.backgroundImage = `linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.85)), url('${tuno.foto}')`;
       card.style.backgroundSize = 'cover';
-      card.style.backgroundPosition = 'center';
+      card.style.backgroundPosition = 'center 18%';
     }
 
     card.innerHTML = `
@@ -343,13 +354,57 @@ function filterROACards() {
   });
 }
 
+function irARoaDestacado(numRoa) {
+  cerrarLightboxGaleria();
+  switchTab('roa');
+  const input = document.getElementById('roaSearch');
+  if (input) input.value = '';
+  filterROACards();
+
+  requestAnimationFrame(() => {
+    const target = document.querySelector(`.roa-card[data-roa="${numRoa}"]`);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      target.classList.add('roa-highlight');
+      setTimeout(() => target.classList.remove('roa-highlight'), 2800);
+    }
+  });
+}
+
 // ==========================================
-// GALERÍA PÚBLICA · LÍNEA DE TIEMPO Y DESCARGA (SIN FILTROS)
+// GALERÍA PÚBLICA · 20 MEJORAS + PERGAMINO
 // ==========================================
 let galeriaItems = [];
+let galeriaRawItems = [];
+let eventosMeta = {};
 let filtroGaleriaActivo = 'todos';
+let busquedaGaleriaTexto = '';
+let chipGaleriaActivo = '';
+let soloFavoritosGaleria = false;
+let modoContactSheet = false;
 let lightboxIndex = -1;
 const cachePrecarga = new Map();
+const seleccionGaleriaIds = new Set();
+let favoritosGaleriaIds = new Set(JSON.parse(localStorage.getItem('tuna_galeria_favs') || '[]'));
+
+// Estado de Ronda en vivo
+let rondaVivoTimer = null;
+
+// Estado de Zoom y Paneo en Lightbox
+let zoomScale = 1;
+let panX = 0;
+let panY = 0;
+let isDraggingPan = false;
+let dragStartX = 0;
+let dragStartY = 0;
+let pinchStartDist = 0;
+let pinchStartScale = 1;
+
+// Estado del Pergamino lateral
+let pergaminoAbierto = false;
+
+// Observer de carga progresiva de grupos
+let grupoObserver = null;
 
 function escaparHtml(valor) {
   return String(valor ?? '')
@@ -422,17 +477,53 @@ function manejarErrorThumb(imgEl) {
   }
 }
 
+function obtenerMotesDeItem(item) {
+  const ids = Array.isArray(item?.tunos) ? item.tunos : [];
+  return ids
+    .map(num => roaData.find(t => Number(t.num) === Number(num)))
+    .filter(Boolean);
+}
+
+function buscarAscensoDualPorGrupo(itemsGrupo, fechaClave) {
+  const fechasItems = itemsGrupo.map(i => String(i.fecha || '').toLowerCase());
+  const aniosItems = new Set(itemsGrupo.map(i => String(i.anio || '')));
+
+  for (const tuno of roaData) {
+    const fRoa = String(tuno.fecha || '').toLowerCase();
+    if (!fRoa || fRoa === '-') continue;
+    const matchFecha = fechasItems.some(f => f && (f.includes(fRoa.slice(0, 8)) || fechaClave.toLowerCase().includes(fRoa.slice(0, 8))));
+    if (matchFecha && aniosItems.has(String(tuno.anio || ''))) {
+      return `Misma promoción/noche que el ascenso de ${tuno.mote} (ROA N° ${tuno.num})`;
+    }
+  }
+  return '';
+}
+
+async function cargarEventosMetaOpcional() {
+  try {
+    const resp = await fetch('./galeria/eventos.json', { cache: 'no-cache' });
+    if (resp.ok) {
+      eventosMeta = await resp.json();
+    }
+  } catch (_) {
+    eventosMeta = {};
+  }
+}
+
 async function cargarGaleriaPublica() {
   const timeline = document.getElementById('galeriaTimeline');
   if (!timeline) return;
+
+  await cargarEventosMetaOpcional();
 
   try {
     const resp = await fetch('./galeria/galeria-publica.json', { cache: 'no-cache' });
     if (!resp.ok) throw new Error('No se pudo cargar galeria-publica.json');
     const data = await resp.json();
+    galeriaRawItems = Array.isArray(data) ? data : [];
 
     const vistos = new Set();
-    galeriaItems = (Array.isArray(data) ? data : [])
+    galeriaItems = galeriaRawItems
       .filter(item => item && item.src && String(item.src).trim() !== '')
       .filter(item => item.epoca !== 'ascensos' && item.tipo !== 'ascenso')
       .map(item => ({ ...item, src: normalizarRutaRelativa(item.src) }))
@@ -444,8 +535,12 @@ async function cargarGaleriaPublica() {
       })
       .sort(compararItemsGaleria);
 
+    actualizarContadorFavoritos();
     renderizarFiltrosGaleria();
+    renderizarChipsGaleria();
     renderizarTimelineGaleria();
+    poblarSelectoresComparador();
+    evaluarDeepLinkGaleria();
   } catch (err) {
     console.error('Error al cargar la galería pública:', err);
     timeline.innerHTML = '<p style="color:#ff6b6b;">No se pudo cargar la galería pública.</p>';
@@ -457,9 +552,47 @@ function renderizarFiltrosGaleria() {
   if (!cont) return;
 
   const anios = ['todos', ...new Set(galeriaItems.map(i => i.anio).filter(Boolean))];
-  cont.innerHTML = anios.map(anio => `
+  const botonesHtml = anios.map(anio => `
     <button type="button" class="galeria-filter-btn ${filtroGaleriaActivo === anio ? 'active' : ''}" onclick="filtrarGaleria('${escaparHtml(anio)}')">
       ${anio === 'todos' ? 'Todo' : escaparHtml(anio)}
+    </button>
+  `).join('');
+
+  cont.innerHTML = `
+    ${botonesHtml}
+    <input
+      type="search"
+      id="galeriaBuscador"
+      class="galeria-search-input"
+      value="${escaparHtml(busquedaGaleriaTexto)}"
+      placeholder="🔍 Buscar por título, lugar, toma o mote ROA..."
+      oninput="buscarEnGaleria(this.value)"
+    >
+  `;
+}
+
+function renderizarChipsGaleria() {
+  const cont = document.getElementById('galeriaChips');
+  if (!cont) return;
+
+  const etiquetas = new Set();
+  galeriaItems.forEach(item => {
+    if (Array.isArray(item.momentos)) {
+      item.momentos.forEach(m => etiquetas.add(String(m)));
+    }
+    if (item.momento) etiquetas.add(String(item.momento));
+    obtenerMotesDeItem(item).forEach(t => etiquetas.add(t.mote));
+  });
+
+  const chips = Array.from(etiquetas).slice(0, 14);
+  if (!chips.length) {
+    cont.innerHTML = '';
+    return;
+  }
+
+  cont.innerHTML = chips.map(chip => `
+    <button type="button" class="galeria-chip-btn ${chipGaleriaActivo === chip ? 'active' : ''}" onclick="toggleChipGaleria('${escaparHtml(chip)}')">
+      ${escaparHtml(chip)}
     </button>
   `).join('');
 }
@@ -470,16 +603,85 @@ function filtrarGaleria(anio) {
   renderizarTimelineGaleria();
 }
 
+function buscarEnGaleria(texto) {
+  busquedaGaleriaTexto = String(texto || '').trim().toLowerCase();
+  renderizarTimelineGaleria();
+}
+
+function toggleChipGaleria(chip) {
+  chipGaleriaActivo = chipGaleriaActivo === chip ? '' : chip;
+  renderizarChipsGaleria();
+  renderizarTimelineGaleria();
+}
+
+function obtenerItemsFiltradosGaleria() {
+  return galeriaItems.filter(item => {
+    if (filtroGaleriaActivo !== 'todos' && String(item.anio) !== String(filtroGaleriaActivo)) {
+      return false;
+    }
+    if (soloFavoritosGaleria && !favoritosGaleriaIds.has(item.id)) {
+      return false;
+    }
+    if (chipGaleriaActivo) {
+      const momentos = Array.isArray(item.momentos) ? item.momentos : (item.momento ? [item.momento] : []);
+      const motes = obtenerMotesDeItem(item).map(t => t.mote);
+      const matchChip = momentos.includes(chipGaleriaActivo) || motes.includes(chipGaleriaActivo);
+      if (!matchChip) return false;
+    }
+    if (busquedaGaleriaTexto) {
+      const motesTexto = obtenerMotesDeItem(item).map(t => `${t.mote} ${t.nombre}`).join(' ');
+      const bolsa = `${item.titulo || ''} ${item.lugar || ''} ${item.etiquetaFecha || ''} ${item.fecha || ''} ${item.orden || ''} ${item.id || ''} ${motesTexto}`.toLowerCase();
+      if (!bolsa.includes(busquedaGaleriaTexto)) return false;
+    }
+    return true;
+  });
+}
+
+function renderizarTarjetaFotoHtml(item) {
+  const idxReal = galeriaItems.findIndex(x => x.id === item.id);
+  const thumbSrc = obtenerThumbGaleria(item);
+  const isChecked = seleccionGaleriaIds.has(item.id);
+  const isFav = favoritosGaleriaIds.has(item.id);
+  const lqipBg = item.colorDominante || item.lqip ? `background:${item.lqip ? `url('${item.lqip}') center/cover` : item.colorDominante};` : 'background:rgba(255,255,255,0.05);';
+
+  return `
+    <article class="timeline-photo-card" data-photo-id="${escaparHtml(item.id)}">
+      <label class="photo-check-label" onclick="event.stopPropagation()">
+        <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleSeleccionFoto('${escaparHtml(item.id)}', this.checked)">
+        <span>ZIP</span>
+      </label>
+      <button type="button" class="photo-fav-btn ${isFav ? 'active' : ''}" onclick="event.stopPropagation(); toggleFavoritoFoto('${escaparHtml(item.id)}')" title="Guardar en carpeta">★</button>
+      <img
+        src="${escaparHtml(thumbSrc)}"
+        data-full="${escaparHtml(item.src)}"
+        alt="${escaparHtml(item.titulo || 'Fotografía de Tuna')}"
+        style="${lqipBg}"
+        loading="lazy"
+        decoding="async"
+        onclick="abrirLightboxGaleria(${idxReal})"
+        onerror="manejarErrorThumb(this)"
+      >
+      <div class="timeline-photo-overlay-actions">
+        <span class="photo-overlay-meta">${escaparHtml(item.lugar || item.etiquetaFecha || '')}</span>
+        <button type="button" class="btn-descargar-foto" onclick="event.stopPropagation(); descargarFotoGaleriaPorId('${escaparHtml(item.id)}')">Bajar</button>
+      </div>
+    </article>`;
+}
+
 function renderizarTimelineGaleria() {
   const timeline = document.getElementById('galeriaTimeline');
+  const scrubber = document.getElementById('galeriaScrubber');
+  const section = document.getElementById('galeria');
   if (!timeline) return;
 
-  const visibles = filtroGaleriaActivo === 'todos'
-    ? galeriaItems
-    : galeriaItems.filter(i => i.anio === filtroGaleriaActivo);
+  if (section) {
+    section.classList.toggle('galeria-contact-sheet', modoContactSheet);
+  }
 
+  const visibles = obtenerItemsFiltradosGaleria();
   if (!visibles.length) {
-    timeline.innerHTML = '<p>No hay fotos para este filtro.</p>';
+    timeline.innerHTML = '<p>No hay fotos que coincidan con este filtro.</p>';
+    if (scrubber) scrubber.innerHTML = '';
     return;
   }
 
@@ -491,35 +693,324 @@ function renderizarTimelineGaleria() {
   });
 
   let html = '';
+  let scrubberHtml = '';
+  let gIdx = 0;
+
   grupos.forEach((items, fechaLabel) => {
-    html += `<div class="timeline-group"><div class="timeline-date-node">${escaparHtml(fechaLabel)}</div><div class="timeline-cards-grid">`;
-    items.forEach(item => {
-      const idxReal = galeriaItems.findIndex(x => x.id === item.id);
-      const thumbSrc = obtenerThumbGaleria(item);
-      html += `
-        <article class="timeline-photo-card">
-          <img
-            src="${escaparHtml(thumbSrc)}"
-            data-full="${escaparHtml(item.src)}"
-            alt="${escaparHtml(item.titulo)}"
-            loading="lazy"
-            decoding="async"
-            onclick="abrirLightboxGaleria(${idxReal})"
-            onerror="manejarErrorThumb(this)"
-          >
-          <div class="timeline-photo-footer">
-            <div>
-              <strong>${escaparHtml(item.titulo)}</strong><br>
-              <small>${escaparHtml(item.lugar || '')}</small>
-            </div>
-            <button type="button" class="btn-descargar-foto" onclick="descargarFotoGaleriaPorId('${escaparHtml(item.id)}')">Descargar</button>
-          </div>
-        </article>`;
+    const groupId = `grupo-galeria-${gIdx}`;
+    const anioLabel = items[0]?.anio || '';
+    scrubberHtml += `<button type="button" class="scrubber-node" data-target="${groupId}" onclick="irAGrupoGaleria('${groupId}')">${escaparHtml(anioLabel ? `${anioLabel} · ${fechaLabel}` : fechaLabel)}</button>`;
+
+    const metaEvento = eventosMeta[fechaLabel] || eventosMeta[items[0]?.fecha] || {};
+    const cancionesEvento = Array.isArray(metaEvento.canciones) ? metaEvento.canciones : (Array.isArray(items[0]?.canciones) ? items[0].canciones : []);
+    const cronicaTexto = metaEvento.cronica || items[0]?.cronica || '';
+    const dualBadge = buscarAscensoDualPorGrupo(items, fechaLabel);
+
+    // Agrupación inteligente por sub-momentos si existen etiquetas
+    const subGrupos = new Map();
+    let tieneSubMomentos = false;
+    items.forEach(it => {
+      const sub = it.submomento || it.momento || '';
+      if (sub) tieneSubMomentos = true;
+      const key = sub || '_general';
+      if (!subGrupos.has(key)) subGrupos.set(key, []);
+      subGrupos.get(key).push(it);
     });
-    html += '</div></div>';
+
+    let gridsHtml = '';
+    if (tieneSubMomentos && subGrupos.size > 1) {
+      subGrupos.forEach((subItems, subKey) => {
+        const labelSub = subKey === '_general' ? 'Otras tomas' : subKey;
+        gridsHtml += `<h4 class="submomento-title">${escaparHtml(labelSub)}</h4><div class="timeline-cards-grid">${subItems.map(renderizarTarjetaFotoHtml).join('')}</div>`;
+      });
+    } else {
+      gridsHtml = `<div class="timeline-cards-grid">${items.map(renderizarTarjetaFotoHtml).join('')}</div>`;
+    }
+
+    const primeraCancion = cancionesEvento[0] || '';
+    const cronicaPanelId = `cronica-${gIdx}`;
+
+    html += `
+      <div id="${groupId}" class="timeline-group" data-group-index="${gIdx}">
+        <div class="timeline-group-header">
+          <div class="timeline-date-node">
+            <span>${escaparHtml(fechaLabel)}</span>
+            ${dualBadge ? `<span class="event-dual-badge">${escaparHtml(dualBadge)}</span>` : ''}
+          </div>
+          <div class="event-extras-bar">
+            ${primeraCancion ? `<button type="button" class="event-extra-btn" onclick="irACancioneroConArchivo('${escaparHtml(primeraCancion)}')">🎵 Cancionero</button>` : ''}
+            ${cronicaTexto ? `<button type="button" class="event-extra-btn" onclick="toggleCronicaGrupo('${cronicaPanelId}')">📜 Crónica</button>` : ''}
+          </div>
+        </div>
+        ${cronicaTexto ? `<div id="${cronicaPanelId}" class="event-cronica-panel" style="display:none;">${escaparHtml(cronicaTexto)}</div>` : ''}
+        ${gridsHtml}
+      </div>`;
+
+    gIdx += 1;
   });
 
   timeline.innerHTML = html;
+  if (scrubber) scrubber.innerHTML = scrubberHtml;
+
+  configurarObserverGrupos();
+}
+
+function irAGrupoGaleria(groupId) {
+  const el = document.getElementById(groupId);
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+function toggleCronicaGrupo(panelId) {
+  const panel = document.getElementById(panelId);
+  if (!panel) return;
+  panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+}
+
+function configurarObserverGrupos() {
+  if (grupoObserver) grupoObserver.disconnect();
+  const grupos = document.querySelectorAll('.timeline-group');
+  if (!grupos.length || typeof IntersectionObserver === 'undefined') return;
+
+  grupoObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        document.querySelectorAll('.scrubber-node').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.target === id);
+        });
+      }
+    });
+  }, { rootMargin: '-20% 0px -65% 0px' });
+
+  grupos.forEach(g => grupoObserver.observe(g));
+}
+
+function toggleModoContactSheet() {
+  modoContactSheet = !modoContactSheet;
+  const btn = document.getElementById('btnModoContactSheet');
+  if (btn) btn.classList.toggle('active', modoContactSheet);
+  renderizarTimelineGaleria();
+}
+
+// Favoritos / Carpeta de la noche
+function actualizarContadorFavoritos() {
+  const el = document.getElementById('galeriaFavCount');
+  if (el) el.textContent = String(favoritosGaleriaIds.size);
+}
+
+function toggleFavoritoFoto(id) {
+  if (!id) return;
+  if (favoritosGaleriaIds.has(id)) {
+    favoritosGaleriaIds.delete(id);
+  } else {
+    favoritosGaleriaIds.add(id);
+  }
+  localStorage.setItem('tuna_galeria_favs', JSON.stringify(Array.from(favoritosGaleriaIds)));
+  actualizarContadorFavoritos();
+  renderizarTimelineGaleria();
+}
+
+function toggleFiltroFavoritosGaleria() {
+  soloFavoritosGaleria = !soloFavoritosGaleria;
+  const btn = document.getElementById('btnFiltroFavoritos');
+  if (btn) btn.classList.toggle('active', soloFavoritosGaleria);
+  renderizarTimelineGaleria();
+}
+
+// Selección múltiple + ZIP
+function toggleSeleccionFoto(id, checked) {
+  if (!id) return;
+  if (checked) seleccionGaleriaIds.add(id);
+  else seleccionGaleriaIds.delete(id);
+  actualizarBarraSeleccion();
+}
+
+function limpiarSeleccionGaleria() {
+  seleccionGaleriaIds.clear();
+  document.querySelectorAll('.photo-check-label input[type="checkbox"]').forEach(cb => {
+    cb.checked = false;
+  });
+  actualizarBarraSeleccion();
+}
+
+function actualizarBarraSeleccion() {
+  const bar = document.getElementById('galeriaSelectionBar');
+  const count = document.getElementById('galeriaSelectedCount');
+  if (!bar || !count) return;
+  count.textContent = String(seleccionGaleriaIds.size);
+  bar.style.display = seleccionGaleriaIds.size > 0 ? 'flex' : 'none';
+}
+
+function copiarSeleccionFavoritos() {
+  const ids = seleccionGaleriaIds.size > 0 ? Array.from(seleccionGaleriaIds) : Array.from(favoritosGaleriaIds);
+  if (!ids.length) return;
+  const url = `${window.location.origin}${window.location.pathname}#galeria?fotos=${encodeURIComponent(ids.join(','))}`;
+  navigator.clipboard?.writeText(url).then(() => {
+    alert('Enlace de selección copiado al portapapeles.');
+  }).catch(() => {
+    prompt('Copia este enlace:', url);
+  });
+}
+
+async function descargarSeleccionadasZIP() {
+  if (!seleccionGaleriaIds.size) return;
+  if (typeof window.JSZip === 'undefined') {
+    alert('JSZip aún no cargó. Intenta descargar una por una o recarga la página.');
+    return;
+  }
+
+  const zip = new window.JSZip();
+  const items = galeriaItems.filter(i => seleccionGaleriaIds.has(i.id));
+  let agregadas = 0;
+
+  for (let i = 0; i < items.length; i += 1) {
+    const item = items[i];
+    try {
+      const resp = await fetch(item.src);
+      if (!resp.ok) continue;
+      const blob = await resp.blob();
+      const nombre = item.archivoDescarga || `${String(i + 1).padStart(2, '0')}-${item.id || 'foto'}.jpg`;
+      zip.file(nombre, blob);
+      agregadas += 1;
+    } catch (_) {
+      // Continuar con el resto
+    }
+  }
+
+  if (!agregadas) {
+    alert('No se pudieron empaquetar las fotos seleccionadas.');
+    return;
+  }
+
+  const contenido = await zip.generateAsync({ type: 'blob' });
+  const url = URL.createObjectURL(contenido);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `tuna-wiener-seleccion-${Date.now()}.zip`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+
+// Comparador Antes y Después
+function poblarSelectoresComparador() {
+  const selA = document.getElementById('compFotoA');
+  const selB = document.getElementById('compFotoB');
+  if (!selA || !selB || !galeriaItems.length) return;
+
+  const opts = galeriaItems.map((item, idx) => `<option value="${idx}">${escaparHtml(item.anio || '')} · ${escaparHtml(item.titulo || item.id)}</option>`).join('');
+  selA.innerHTML = opts;
+  selB.innerHTML = opts;
+  selA.selectedIndex = 0;
+  selB.selectedIndex = Math.min(1, galeriaItems.length - 1);
+}
+
+function abrirComparadorEpocas() {
+  const modal = document.getElementById('comparadorModal');
+  if (!modal) return;
+  poblarSelectoresComparador();
+  actualizarComparadorEpocas();
+  modal.style.display = 'flex';
+}
+
+function cerrarComparadorEpocas(event) {
+  if (event && event.target !== event.currentTarget) return;
+  const modal = document.getElementById('comparadorModal');
+  if (modal) modal.style.display = 'none';
+}
+
+function actualizarComparadorEpocas() {
+  const idxA = Number(document.getElementById('compFotoA')?.value || 0);
+  const idxB = Number(document.getElementById('compFotoB')?.value || 0);
+  const itemA = galeriaItems[idxA];
+  const itemB = galeriaItems[idxB];
+  const imgA = document.getElementById('compImgA');
+  const imgB = document.getElementById('compImgB');
+  if (imgA && itemA) imgA.src = itemA.src;
+  if (imgB && itemB) imgB.src = itemB.src;
+}
+
+function actualizarSliderComparador(valor) {
+  const wrap = document.getElementById('compClipWrap');
+  if (wrap) wrap.style.width = `${valor}%`;
+}
+
+// Descarga con selector de calidad en <canvas>
+async function descargarFotoGaleria(item, calidad = 'original') {
+  if (!item) return;
+  const nombreBase = (item.archivoDescarga || `${item.fecha || 'tuna'}-${item.id || 'foto'}.jpg`).replace(/\.[^.]+$/, '');
+
+  if (calidad === 'original') {
+    try {
+      const resp = await fetch(item.src);
+      if (!resp.ok) throw new Error('Error al obtener imagen');
+      const blob = await resp.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${nombreBase}.jpg`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      return;
+    } catch (_) {
+      window.open(item.src, '_blank', 'noopener,noreferrer');
+      return;
+    }
+  }
+
+  try {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    await new Promise((resolve, reject) => {
+      img.onload = resolve;
+      img.onerror = reject;
+      img.src = item.src;
+    });
+
+    const maxW = calidad === 'web' ? 1280 : Math.min(img.naturalWidth || 1600, 1920);
+    const scale = Math.min(1, maxW / (img.naturalWidth || maxW));
+    const canvas = document.createElement('canvas');
+    const pad = calidad === 'postal' ? 36 : 0;
+    canvas.width = Math.round((img.naturalWidth || 800) * scale) + pad * 2;
+    canvas.height = Math.round((img.naturalHeight || 600) * scale) + pad * 2 + (calidad === 'postal' ? 42 : 0);
+
+    const ctx = canvas.getContext('2d');
+    if (calidad === 'postal') {
+      ctx.fillStyle = '#140b1d';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
+    ctx.drawImage(img, pad, pad, canvas.width - pad * 2, canvas.height - pad * 2 - (calidad === 'postal' ? 42 : 0));
+
+    if (calidad === 'postal') {
+      ctx.fillStyle = '#d4af37';
+      ctx.font = '600 18px Cinzel, Georgia, serif';
+      ctx.fillText(`Tuna UNW · ${item.titulo || item.id || ''}`, pad, canvas.height - 16);
+    }
+
+    canvas.toBlob((blob) => {
+      if (!blob) return;
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${nombreBase}-${calidad}.jpg`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }, 'image/jpeg', 0.9);
+  } catch (_) {
+    window.open(item.src, '_blank', 'noopener,noreferrer');
+  }
+}
+
+function descargarFotoGaleriaPorId(id) {
+  const item = galeriaItems.find(x => x.id === id);
+  descargarFotoGaleria(item, 'original');
 }
 
 function precargarOriginal(src) {
@@ -553,29 +1044,202 @@ function precargarVecinasLightbox(index) {
   precargarOriginal(galeriaItems[nextIdx]?.src);
 }
 
-async function descargarFotoGaleria(item) {
-  if (!item) return;
-  const nombreArchivo = item.archivoDescarga || `${item.fecha || 'tuna'}-${item.id || 'foto'}.jpg`;
-  try {
-    const resp = await fetch(item.src);
-    if (!resp.ok) throw new Error('Error al obtener imagen');
-    const blob = await resp.blob();
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = nombreArchivo;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1500);
-  } catch (_) {
-    window.open(item.src, '_blank', 'noopener,noreferrer');
+// Pergamino lateral en Lightbox
+function actualizarPergaminoLightbox(item) {
+  const tituloEl = document.getElementById('pergaminoTitulo');
+  const metaEl = document.getElementById('pergaminoMeta');
+  const descEl = document.getElementById('pergaminoDesc');
+  const tunosWrap = document.getElementById('pergaminoTunosWrap');
+  const tunosCont = document.getElementById('pergaminoTunos');
+  const cancionesWrap = document.getElementById('pergaminoCancionesWrap');
+  const cancionesCont = document.getElementById('pergaminoCanciones');
+  const notaWrap = document.getElementById('pergaminoNotaWrap');
+  const notaEl = document.getElementById('pergaminoNota');
+
+  if (tituloEl) tituloEl.textContent = item.titulo || 'Crónica de la toma';
+  if (metaEl) metaEl.textContent = `${item.etiquetaFecha || item.fecha || 'Archivo'} · ${item.lugar || 'Lima, Perú'}`;
+  if (descEl) descEl.textContent = item.descripcion || item.resena || 'Registro histórico de la Tuna de la Universidad Privada Norbert Wiener.';
+
+  const tunos = obtenerMotesDeItem(item);
+  if (tunosWrap && tunosCont) {
+    if (tunos.length) {
+      tunosWrap.style.display = 'block';
+      tunosCont.innerHTML = tunos.map(t => `
+        <button type="button" class="pergamino-chip" onclick="irARoaDestacado(${Number(t.num)})">ROA N° ${t.num} · ${escaparHtml(t.mote)}</button>
+      `).join('');
+    } else {
+      tunosWrap.style.display = 'none';
+    }
+  }
+
+  const fechaClave = item.etiquetaFecha || item.fecha || '';
+  const metaEvento = eventosMeta[fechaClave] || eventosMeta[item.fecha] || {};
+  const canciones = Array.isArray(item.canciones) && item.canciones.length ? item.canciones : (metaEvento.canciones || []);
+  if (cancionesWrap && cancionesCont) {
+    if (canciones.length) {
+      cancionesWrap.style.display = 'block';
+      cancionesCont.innerHTML = canciones.map(arch => `
+        <button type="button" class="pergamino-chip" onclick="irACancioneroConArchivo('${escaparHtml(arch)}')">🎵 ${escaparHtml(arch.replace(/\.html$/i, ''))}</button>
+      `).join('');
+    } else {
+      cancionesWrap.style.display = 'none';
+    }
+  }
+
+  const nota = item.nota || metaEvento.cronica || '';
+  if (notaWrap && notaEl) {
+    if (nota) {
+      notaWrap.style.display = 'block';
+      notaEl.textContent = nota;
+    } else {
+      notaWrap.style.display = 'none';
+    }
   }
 }
 
-function descargarFotoGaleriaPorId(id) {
-  const item = galeriaItems.find(x => x.id === id);
-  descargarFotoGaleria(item);
+function togglePergaminoLightbox(forzarEstado) {
+  const box = document.getElementById('lightboxBox');
+  const pergamino = document.getElementById('lightboxPergamino');
+  const btn = document.getElementById('btnTogglePergamino');
+  if (!box || !pergamino) return;
+
+  pergaminoAbierto = typeof forzarEstado === 'boolean' ? forzarEstado : !pergaminoAbierto;
+  box.classList.toggle('with-pergamino', pergaminoAbierto);
+  pergamino.setAttribute('aria-hidden', String(!pergaminoAbierto));
+  if (btn) btn.classList.toggle('active', pergaminoAbierto);
+}
+
+// Zoom y paneo en Lightbox
+function aplicarTransformZoom() {
+  const imgEl = document.getElementById('lightboxImg');
+  if (!imgEl) return;
+  imgEl.style.transform = `translate(${panX}px, ${panY}px) scale(${zoomScale})`;
+}
+
+function resetZoomLightbox() {
+  zoomScale = 1;
+  panX = 0;
+  panY = 0;
+  aplicarTransformZoom();
+}
+
+function configurarZoomPaneoLightbox() {
+  const media = document.getElementById('lightboxMedia');
+  const imgEl = document.getElementById('lightboxImg');
+  if (!media || !imgEl || media.dataset.zoomReady === '1') return;
+  media.dataset.zoomReady = '1';
+
+  media.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    const delta = e.deltaY < 0 ? 0.25 : -0.25;
+    zoomScale = Math.max(1, Math.min(4, +(zoomScale + delta).toFixed(2)));
+    if (zoomScale === 1) { panX = 0; panY = 0; }
+    aplicarTransformZoom();
+  }, { passive: false });
+
+  imgEl.addEventListener('dblclick', () => {
+    zoomScale = zoomScale > 1 ? 1 : 2.2;
+    if (zoomScale === 1) { panX = 0; panY = 0; }
+    aplicarTransformZoom();
+  });
+
+  media.addEventListener('pointerdown', (e) => {
+    if (zoomScale <= 1) return;
+    isDraggingPan = true;
+    media.classList.add('dragging');
+    dragStartX = e.clientX - panX;
+    dragStartY = e.clientY - panY;
+  });
+
+  window.addEventListener('pointermove', (e) => {
+    if (!isDraggingPan) return;
+    panX = e.clientX - dragStartX;
+    panY = e.clientY - dragStartY;
+    aplicarTransformZoom();
+  });
+
+  window.addEventListener('pointerup', () => {
+    isDraggingPan = false;
+    media.classList.remove('dragging');
+  });
+
+  media.addEventListener('touchstart', (e) => {
+    if (e.touches.length === 2) {
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      pinchStartDist = Math.hypot(dx, dy);
+      pinchStartScale = zoomScale;
+    }
+  }, { passive: true });
+
+  media.addEventListener('touchmove', (e) => {
+    if (e.touches.length === 2 && pinchStartDist > 0) {
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      const dist = Math.hypot(dx, dy);
+      zoomScale = Math.max(1, Math.min(4, +(pinchStartScale * (dist / pinchStartDist)).toFixed(2)));
+      if (zoomScale === 1) { panX = 0; panY = 0; }
+      aplicarTransformZoom();
+    }
+  }, { passive: true });
+}
+
+// Ronda en vivo (presentación automática)
+function detenerRondaEnVivo() {
+  if (rondaVivoTimer) {
+    clearInterval(rondaVivoTimer);
+    rondaVivoTimer = null;
+  }
+  const box = document.getElementById('lightboxBox');
+  const btn = document.getElementById('btnRondaVivo');
+  if (box) box.classList.remove('ronda-activa');
+  if (btn) btn.textContent = '▶ Ronda en vivo';
+}
+
+function toggleRondaEnVivo() {
+  const box = document.getElementById('lightboxBox');
+  const btn = document.getElementById('btnRondaVivo');
+  if (rondaVivoTimer) {
+    detenerRondaEnVivo();
+    return;
+  }
+  if (box) box.classList.add('ronda-activa');
+  if (btn) btn.textContent = '⏸ Pausar ronda';
+  rondaVivoTimer = setInterval(() => {
+    navegarLightboxGaleria(1);
+  }, 4500);
+}
+
+function renderizarFilmstripLightbox(currentIdx) {
+  const strip = document.getElementById('lightboxFilmstrip');
+  if (!strip) return;
+  const start = Math.max(0, currentIdx - 6);
+  const end = Math.min(galeriaItems.length, currentIdx + 7);
+  let html = '';
+  for (let i = start; i < end; i += 1) {
+    const it = galeriaItems[i];
+    html += `<img src="${escaparHtml(obtenerThumbGaleria(it))}" alt="${escaparHtml(it.titulo || '')}" class="${i === currentIdx ? 'active' : ''}" onclick="abrirLightboxGaleria(${i})">`;
+  }
+  strip.innerHTML = html;
+}
+
+function copiarEnlaceFotoActual() {
+  const item = galeriaItems[lightboxIndex];
+  if (!item) return;
+  const url = `${window.location.origin}${window.location.pathname}#galeria?foto=${encodeURIComponent(item.id)}`;
+  navigator.clipboard?.writeText(url).then(() => {
+    alert('Enlace directo copiado.');
+  }).catch(() => {
+    prompt('Copia este enlace:', url);
+  });
+}
+
+function reportarEtiquetaFotoActual() {
+  const item = galeriaItems[lightboxIndex];
+  if (!item) return;
+  const asunto = encodeURIComponent(`Etiquetar / corregir foto ${item.id}`);
+  const cuerpo = encodeURIComponent(`ID: ${item.id}\nArchivo: ${item.src}\nTítulo actual: ${item.titulo || ''}\nSugerencia de nombres/fecha: `);
+  window.open(`mailto:tuna.wiener@example.com?subject=${asunto}&body=${cuerpo}`, '_blank', 'noopener,noreferrer');
 }
 
 async function abrirLightboxGaleria(index) {
@@ -586,15 +1250,23 @@ async function abrirLightboxGaleria(index) {
   const imgEl = document.getElementById('lightboxImg');
   if (!modal || !imgEl) return;
 
+  resetZoomLightbox();
+  configurarZoomPaneoLightbox();
+  actualizarPergaminoLightbox(item);
+  renderizarFilmstripLightbox(index);
+
   const tituloEl = document.getElementById('lightboxTitulo');
   const detalleEl = document.getElementById('lightboxDetalle');
   const btnDescarga = document.getElementById('lightboxDescargarBtn');
+  const selCalidad = document.getElementById('lightboxCalidadDescarga');
 
   if (tituloEl) tituloEl.textContent = item.titulo || '';
   if (detalleEl) {
     detalleEl.textContent = `${item.etiquetaFecha || item.fecha || ''} · ${item.lugar || ''} (cargando original...)`;
   }
-  if (btnDescarga) btnDescarga.onclick = () => descargarFotoGaleria(item);
+  if (btnDescarga) {
+    btnDescarga.onclick = () => descargarFotoGaleria(item, selCalidad ? selCalidad.value : 'original');
+  }
 
   const thumbSrc = obtenerThumbGaleria(item);
   imgEl.onerror = () => {
@@ -619,6 +1291,8 @@ async function abrirLightboxGaleria(index) {
 
 function cerrarLightboxGaleria(event) {
   if (event && event.target !== event.currentTarget) return;
+  detenerRondaEnVivo();
+  resetZoomLightbox();
   const modal = document.getElementById('galeriaLightbox');
   if (modal) modal.style.display = 'none';
   lightboxIndex = -1;
@@ -630,12 +1304,80 @@ function navegarLightboxGaleria(delta) {
   abrirLightboxGaleria(next);
 }
 
+function evaluarDeepLinkGaleria() {
+  const hash = window.location.hash || '';
+  const match = hash.match(/foto=([^&]+)/);
+  if (!match) return;
+  const fotoId = decodeURIComponent(match[1]);
+  const idx = galeriaItems.findIndex(i => String(i.id) === fotoId);
+  if (idx !== -1) {
+    switchTab('galeria');
+    abrirLightboxGaleria(idx);
+  }
+}
+
+// Auditoría en #admin
+async function auditarGaleriaAdmin() {
+  const box = document.getElementById('adminGaleriaAuditResult');
+  if (!box) return;
+  box.innerHTML = '<span style="color:#e5c158;">Auditando galeria-publica.json...</span>';
+
+  const items = galeriaRawItems.length ? galeriaRawItems : [];
+  const vistos = new Map();
+  const duplicados = [];
+  const sinSrc = [];
+  const sinThumb = [];
+
+  items.forEach((it, idx) => {
+    const src = String(it?.src || '').trim();
+    if (!src) sinSrc.push(it?.id || `índice ${idx}`);
+    else {
+      const k = src.toLowerCase();
+      if (vistos.has(k)) duplicados.push(src);
+      else vistos.set(k, true);
+    }
+    if (!it?.thumb || !String(it.thumb).trim()) {
+      sinThumb.push(it?.id || src || `índice ${idx}`);
+    }
+  });
+
+  box.innerHTML = `
+    <strong>Total analizados:</strong> ${items.length}<br>
+    <strong>SRC duplicados:</strong> ${duplicados.length} ${duplicados.length ? `<ul>${duplicados.slice(0, 12).map(d => `<li>${escaparHtml(d)}</li>`).join('')}</ul>` : ''}<br>
+    <strong>Sin SRC:</strong> ${sinSrc.length}<br>
+    <strong>Sin thumb explícito:</strong> ${sinThumb.length}
+  `;
+}
+
+// Archivo offline (Service Worker)
+async function guardarGaleriaOffline() {
+  if (!('serviceWorker' in navigator)) {
+    alert('Tu navegador no soporta Service Worker.');
+    return;
+  }
+  try {
+    const reg = await navigator.serviceWorker.register('./sw.js');
+    const urls = [
+      './galeria/galeria-publica.json',
+      ...galeriaItems.slice(0, 40).map(i => obtenerThumbGaleria(i))
+    ];
+    if (navigator.serviceWorker.controller) {
+      navigator.serviceWorker.controller.postMessage({ type: 'CACHE_GALERIA', urls });
+    } else if (reg.active) {
+      reg.active.postMessage({ type: 'CACHE_GALERIA', urls });
+    }
+    alert('Se solicitó guardar el índice y miniaturas de la galería sin conexión.');
+  } catch (e) {
+    alert('No se pudo registrar el modo offline (verifica que exista sw.js).');
+  }
+}
+
 document.addEventListener('keydown', (event) => {
   const modal = document.getElementById('galeriaLightbox');
   if (!modal || modal.style.display !== 'flex') return;
   if (event.key === 'Escape') cerrarLightboxGaleria();
-  if (event.key === 'ArrowLeft') navegarLightboxGaleria(-1);
-  if (event.key === 'ArrowRight') navegarLightboxGaleria(1);
+  if (event.key === 'ArrowLeft' && zoomScale === 1) navegarLightboxGaleria(-1);
+  if (event.key === 'ArrowRight' && zoomScale === 1) navegarLightboxGaleria(1);
 });
 
 // Sistema de Trivia
@@ -670,10 +1412,9 @@ function getWrongOptions(correctVal, keyType) {
   };
 }
 
-// Generador total de preguntas cruzadas
 function generateQuestions() {
   questions = [];
-  
+
   questions.push({
     question: `¿En qué fecha exacta se formó la Tuna de la ${datosFundacion.universidad}?`,
     options: ["15 de marzo del 2015", "1 de abril del 2015", "15 de mayo del 2016", "20 de enero del 2014"],
@@ -802,14 +1543,14 @@ function loadQuiz() {
   const quizQuestion = document.getElementById('quizQuestion');
   const optionsDiv = document.getElementById('quizOptions');
   if (!quizQuestion || !optionsDiv) return;
-  
+
   if (questions.length === 0) {
     generateQuestions();
   }
 
   const q = questions[currentQ];
   quizQuestion.innerHTML = `<small style="color:#888;">Pregunta ${currentQ + 1} de ${questions.length}</small><br>${q.question}`;
-  
+
   optionsDiv.innerHTML = "";
   q.options.forEach((opt, idx) => {
     const btn = document.createElement('button');
@@ -854,7 +1595,7 @@ function solicitarAccesoAdmin() {
     actualizarVistaPrevia();
     return;
   }
-  
+
   const password = prompt("Ingresa la contraseña de administrador:");
   if (password === ADMIN_PASS) {
     esAdminAutenticado = true;
@@ -868,7 +1609,7 @@ function solicitarAccesoAdmin() {
 
 function parsearTextoACancioneroHTML(texto, fontSize) {
   if (!texto) texto = '';
-  
+
   const bloquesColumnas = texto.split('[SALTO]');
   let htmlPaginas = '';
   const tamañoAplicado = fontSize && fontSize.trim() !== '' ? fontSize.trim() : '0.88rem';
@@ -895,7 +1636,7 @@ function parsearTextoACancioneroHTML(texto, fontSize) {
         let silabaCompleta = match[2];
 
         if (silabaCompleta.length > 0) {
-          const primeraSilaba = silabaCompleta.substring(0, 3); 
+          const primeraSilaba = silabaCompleta.substring(0, 3);
           const restoPalabra = silabaCompleta.substring(3);
           lineaHTML += `<span class="syl"><span class="c" onclick="mostrarAcordeModal('${acorde}')">${acorde}</span>${primeraSilaba}</span>${restoPalabra}`;
         } else {
@@ -933,7 +1674,7 @@ function desparsearHTMLaTexto(cancionContainer) {
           } else if (node.nodeType === Node.ELEMENT_NODE && node.classList.contains('syl')) {
             const acordeEl = node.querySelector('.c');
             const acorde = acordeEl ? acordeEl.textContent.trim() : '';
-            
+
             let silaba = node.textContent;
             if (acordeEl) {
               silaba = silaba.replace(acordeEl.textContent, '');
@@ -958,7 +1699,7 @@ function desparsearHTMLaTexto(cancionContainer) {
         } else if (node.nodeType === Node.ELEMENT_NODE && node.classList.contains('syl')) {
           const acordeEl = node.querySelector('.c');
           const acorde = acordeEl ? acordeEl.textContent.trim() : '';
-          
+
           let silaba = node.textContent;
           if (acordeEl) {
             silaba = silaba.replace(acordeEl.textContent, '');
@@ -1010,7 +1751,7 @@ function cargarCancionParaEditar() {
   if (cancionAcc) {
     document.getElementById('adminSongId').value = selectedId;
     document.getElementById('adminTitle').value = cancionAcc.querySelector('.song-title span').textContent;
-    
+
     const badgeEl = cancionAcc.querySelector('.badge');
     document.getElementById('adminBadge').value = badgeEl ? badgeEl.textContent : '';
 
@@ -1250,7 +1991,7 @@ function dibujarDiapasonInteractivo(startFret) {
   if (!container) return;
 
   let svgHTML = `<svg viewBox="0 0 140 160" style="width: 140px; height: 160px; display: block; margin: 0 auto;" class="fretboard-svg">`;
-  
+
   if (startFret > 1) {
     svgHTML += `<text x="12" y="45" font-size="10" fill="#d4af37" font-weight="bold">${startFret}fr</text>`;
   } else {
@@ -1264,15 +2005,15 @@ function dibujarDiapasonInteractivo(startFret) {
 
   const xCuerdas = [110, 94, 78, 62, 46, 30];
   xCuerdas.forEach((x, index) => {
-    let numCuerda = index + 1; 
+    let numCuerda = index + 1;
     let grosorCuerda = 0.6 + (index * 0.32);
-    
+
     svgHTML += `<line x1="${x}" y1="30" x2="${x}" y2="130" stroke="#ccc" stroke-width="${grosorCuerda}"/>`;
-    
+
     for (let f = 1; f <= 4; f++) {
       let yCentro = 30 + ((f - 1) * 25) + 12.5;
       let puntoExistente = puntosActualesBuilder.find(p => p.string === numCuerda && p.fret === f);
-      
+
       if (puntoExistente) {
         svgHTML += `<circle cx="${x}" cy="${yCentro}" r="7" fill="#d4af37" data-string="${numCuerda}" data-fret="${f}" onclick="manejarClicPunto(${numCuerda}, ${f})" style="cursor: pointer;" />`;
         svgHTML += `<text x="${x}" y="${yCentro + 3}" font-size="8" text-anchor="middle" fill="#000" font-weight="bold" pointer-events="none">${puntoExistente.finger}</text>`;
@@ -1288,12 +2029,12 @@ function dibujarDiapasonInteractivo(startFret) {
 
 function manejarClicPunto(cuerda, traste) {
   let index = puntosActualesBuilder.findIndex(p => p.string === cuerda && p.fret === traste);
-  
+
   if (index !== -1) {
     puntosActualesBuilder.splice(index, 1);
   } else {
     let dedo = prompt("¿Qué dedo usas en esta posición? (1: Índice, 2: Medio, 3: Anular, 4: Meñique):", "1");
-    if (dedo && ['1','2','3','4'].includes(dedo.trim())) {
+    if (dedo && ['1', '2', '3', '4'].includes(dedo.trim())) {
       puntosActualesBuilder.push({
         string: cuerda,
         fret: traste,
@@ -1336,7 +2077,7 @@ function agregarAcordeALaLista() {
 
   actualizarListaVisualAcordes();
   alert(`¡Acorde "${nombre}" guardado con éxito en la biblioteca!`);
-  
+
   nombreInput.value = '';
   if (descInput) descInput.value = '';
   limpiarDiapasonBuilder();
@@ -1346,7 +2087,7 @@ function actualizarListaVisualAcordes() {
   const listaContainer = document.getElementById('listaAcordesCreados');
   const counter = document.getElementById('counterAcordes');
   if (!listaContainer || !counter) return;
-  
+
   const keys = Object.keys(bibliotecaAcordesAdmin);
   counter.textContent = keys.length;
 
@@ -1435,7 +2176,7 @@ function mostrarAcordeModal(nombreAcorde) {
   if (!modal) return;
 
   title.textContent = `Acorde: ${nombreAcorde}`;
-  
+
   if (diagramasAcordesSVG && diagramasAcordesSVG[nombreAcorde]) {
     const acordeData = diagramasAcordesSVG[nombreAcorde];
     content.innerHTML = acordeData.svg || '<p style="color:#ff6b6b;">Diagrama no disponible</p>';
@@ -1453,7 +2194,7 @@ function cerrarModalAcorde() {
   if (modal) modal.style.display = 'none';
 }
 
-document.addEventListener('click', function(event) {
+document.addEventListener('click', function (event) {
   const acordeSpan = event.target.closest('.c');
   if (acordeSpan) {
     const nombreAcorde = acordeSpan.textContent.trim();
@@ -1485,6 +2226,7 @@ window.switchTab = switchTab;
 window.filterSongs = filterSongs;
 window.cargarCancion = cargarCancion;
 window.cargarIndiceCanciones = cargarIndiceCanciones;
+window.irACancioneroConArchivo = irACancioneroConArchivo;
 window.ajustarEscalaCancionMovil = ajustarEscalaCancionMovil;
 window.solicitarAccesoAdmin = solicitarAccesoAdmin;
 window.cargarCancionParaEditar = cargarCancionParaEditar;
@@ -1493,14 +2235,37 @@ window.insertarAcordeEnCursor = insertarAcordeEnCursor;
 window.insertarSaltoColumna = insertarSaltoColumna;
 window.guardarNuevaCancion = guardarNuevaCancion;
 window.filterROACards = filterROACards;
+window.irARoaDestacado = irARoaDestacado;
 window.cargarGaleriaPublica = cargarGaleriaPublica;
 window.filtrarGaleria = filtrarGaleria;
+window.buscarEnGaleria = buscarEnGaleria;
+window.toggleChipGaleria = toggleChipGaleria;
+window.irAGrupoGaleria = irAGrupoGaleria;
+window.toggleCronicaGrupo = toggleCronicaGrupo;
+window.toggleModoContactSheet = toggleModoContactSheet;
+window.toggleFavoritoFoto = toggleFavoritoFoto;
+window.toggleFiltroFavoritosGaleria = toggleFiltroFavoritosGaleria;
+window.toggleSeleccionFoto = toggleSeleccionFoto;
+window.limpiarSeleccionGaleria = limpiarSeleccionGaleria;
+window.copiarSeleccionFavoritos = copiarSeleccionFavoritos;
+window.descargarSeleccionadasZIP = descargarSeleccionadasZIP;
+window.abrirComparadorEpocas = abrirComparadorEpocas;
+window.cerrarComparadorEpocas = cerrarComparadorEpocas;
+window.actualizarComparadorEpocas = actualizarComparadorEpocas;
+window.actualizarSliderComparador = actualizarSliderComparador;
 window.manejarErrorThumb = manejarErrorThumb;
 window.descargarFotoGaleria = descargarFotoGaleria;
 window.descargarFotoGaleriaPorId = descargarFotoGaleriaPorId;
 window.abrirLightboxGaleria = abrirLightboxGaleria;
 window.cerrarLightboxGaleria = cerrarLightboxGaleria;
 window.navegarLightboxGaleria = navegarLightboxGaleria;
+window.togglePergaminoLightbox = togglePergaminoLightbox;
+window.resetZoomLightbox = resetZoomLightbox;
+window.toggleRondaEnVivo = toggleRondaEnVivo;
+window.copiarEnlaceFotoActual = copiarEnlaceFotoActual;
+window.reportarEtiquetaFotoActual = reportarEtiquetaFotoActual;
+window.auditarGaleriaAdmin = auditarGaleriaAdmin;
+window.guardarGaleriaOffline = guardarGaleriaOffline;
 window.actualizarTrasteInicial = actualizarTrasteInicial;
 window.manejarClicPunto = manejarClicPunto;
 window.limpiarDiapasonBuilder = limpiarDiapasonBuilder;
