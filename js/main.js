@@ -493,7 +493,7 @@ function buscarAscensoDualPorGrupo(itemsGrupo, fechaClave) {
     if (!fRoa || fRoa === '-') continue;
     const matchFecha = fechasItems.some(f => f && (f.includes(fRoa.slice(0, 8)) || fechaClave.toLowerCase().includes(fRoa.slice(0, 8))));
     if (matchFecha && aniosItems.has(String(tuno.anio || ''))) {
-      return `Misma promoción/noche que el ascenso de ${tuno.mote} (ROA N° ${tuno.num})`;
+      return ``;
     }
   }
   return '';
