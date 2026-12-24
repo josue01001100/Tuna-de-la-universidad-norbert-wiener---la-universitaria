@@ -13,7 +13,9 @@
     "thumb": "./galeria/thumbs/IMG_5605.jpg",
     "src": "./galeria/fotos/IMG_5605.jpg",
     "archivoDescarga": "tuna-wiener-2026-12-12-el-estadio-IMG_5605.jpg",
-    "tipo": "foto"
+    "tipo": "foto",
+    "descripcion": "Con Olaf asomando apenas por el borde y Químico cantando, el almuerzo se volvio ronda. El dispensador de balón de por medio y las guitarras en alto sellan ese instante exacto en que todos respiramos y cantamos al mismo compás.",
+    "tunos": [17, 02]
   },
   {
     "id": "2026-12-12-cena-navidena-5606",
@@ -29,7 +31,9 @@
     "thumb": "./galeria/thumbs/IMG_5606.jpg",
     "src": "./galeria/fotos/IMG_5606.jpg",
     "archivoDescarga": "tuna-wiener-2026-12-12-el-estadio-IMG_5606.jpg",
-    "tipo": "foto"
+    "tipo": "foto",
+    "descripcion": "De izquierda a derecha, el pardillo Oso, Largo, Charlie, Olaf y Phineas. Padrino y ahijado (Largo y Charlie) comparten el mismo hechizo de la tarde mientras el resto espera el siguiente verso.",
+    "tunos": [26, 19, 20, 17, 04]
   },
   {
     "id": "2026-12-12-cena-navidena-5610",
@@ -45,7 +49,9 @@
     "thumb": "./galeria/thumbs/IMG_5610.jpg",
     "src": "./galeria/fotos/IMG_5610.jpg",
     "archivoDescarga": "tuna-wiener-2026-12-12-el-estadio-IMG_5610.jpg",
-    "tipo": "foto"
+    "tipo": "foto",
+    "descripcion": "De Largo a Kbooms, pasando por Charlie, Olaf, Phineas, Químico, Rex, Nobita y Lo Tumbo: la mesa larga convertida en trinchera de hermandad. Vasos a medio camino, cuerdas cruzadas y la certeza de que las mejores conversaciones empiezan cuando ya se terminó de comer.",
+    "tunos": [19, 20, 17, 04, 02, 03, 14, 06, 22]
   },
   {
     "id": "2026-12-12-cena-navidena-5612",
@@ -61,7 +67,9 @@
     "thumb": "./galeria/thumbs/IMG_5612.jpg",
     "src": "./galeria/fotos/IMG_5612.jpg",
     "archivoDescarga": "tuna-wiener-2026-12-12-el-estadio-IMG_5612.jpg",
-    "tipo": "foto"
+    "tipo": "foto",
+    "descripcion": "Largo se adueña de la escena con la bandurria en el pecho, marcando el pulso agudo que levanta al resto de la mesa. Entre el coro y los tragos, hay tardes en que la cuerda manda y a uno solo le queda seguirle el juego.",
+    "tunos": [19]
   },
   {
     "id": "2026-12-12-cena-navidena-5614",
@@ -77,7 +85,9 @@
     "thumb": "./galeria/thumbs/IMG_5614.jpg",
     "src": "./galeria/fotos/IMG_5614.jpg",
     "archivoDescarga": "tuna-wiener-2026-12-12-el-estadio-IMG_5614.jpg",
-    "tipo": "foto"
+    "tipo": "foto",
+    "descripcion": "Nobita sostiene la beca morada de nuestra tuna con una sonrisa que no necesita discurso: es el orgullo de llevar encima la historia, las rondas y las noches que nos convirtieron en hermanos.",
+    "tunos": [14]
   },
   {
     "id": "2026-12-12-cena-navidena-5617",
@@ -93,7 +103,9 @@
     "thumb": "./galeria/thumbs/IMG_5617.jpg",
     "src": "./galeria/fotos/IMG_5617.jpg",
     "archivoDescarga": "tuna-wiener-2026-12-12-el-estadio-IMG_5617.jpg",
-    "tipo": "foto"
+    "tipo": "foto",
+    "descripcion": "Rex inclina la mirada hacia el mástil de su guitarra con esa concentración serena de quien sabe que cada acorde sostiene el alma de la sobremesa. Sin pose, solo oficio y cariño por las cuerdas.",
+    "tunos": [03]
   },
   {
     "id": "2026-12-12-cena-navidena-5646",
@@ -109,7 +121,9 @@
     "thumb": "./galeria/thumbs/IMG_5646.jpg",
     "src": "./galeria/fotos/IMG_5646.jpg",
     "archivoDescarga": "tuna-wiener-2026-12-12-el-estadio-IMG_5646.jpg",
-    "tipo": "foto"
+    "tipo": "foto",
+    "descripcion": "Charlie suelta una carcajada sin filtro, con toda la boca abierta, de esas que solo nacen entre amigos de verdad, mientras Olaf marca el desenfreno al ritmo de la pandereta. Pura alegría sin etiqueta.",
+    "tunos": [19, 17]
   },
   {
     "id": "2026-12-12-cena-navidena-5673",
@@ -125,7 +139,9 @@
     "thumb": "./galeria/thumbs/IMG_5673.jpg",
     "src": "./galeria/fotos/IMG_5673.jpg",
     "archivoDescarga": "tuna-wiener-2026-12-12-el-estadio-IMG_5673.jpg",
-    "tipo": "foto"
+    "tipo": "foto",
+    "descripcion": "El pardillo Hormiga en la antesala de su ascenso. Con el traje negro aún guardando el silencio de la víspera y la mirada clavada hacia adelante.",
+    "tunos": [25]
   },
   {
     "id": "2026-12-12-cena-navidena-5678",
@@ -141,7 +157,9 @@
     "thumb": "./galeria/thumbs/IMG_5678.jpg",
     "src": "./galeria/fotos/IMG_5678.jpg",
     "archivoDescarga": "tuna-wiener-2026-12-12-el-estadio-IMG_5678.jpg",
-    "tipo": "foto"
+    "tipo": "foto",
+    "descripcion": "Rex vuelve a aparecer desde otro ángulo, con la guitarra firme y el gesto concentrado: los veteranos sostienen el tiempo de la canción para que la mesa entera pueda perderse en ella.",
+    "tunos": [02]
   },
   {
     "id": "2026-12-12-cena-navidena-5681",
@@ -157,7 +175,9 @@
     "thumb": "./galeria/thumbs/IMG_5681.jpg",
     "src": "./galeria/fotos/IMG_5681.jpg",
     "archivoDescarga": "tuna-wiener-2026-12-12-el-estadio-IMG_5681.jpg",
-    "tipo": "foto"
+    "tipo": "foto",
+    "descripcion": "El pardillo Oso demuestra tablas y oficio con la guitarra en mano mientras todos tocamos; a su lado, el aspirante Mowgli observa atento, sin instrumento todavía, aprendiendo con humildad el peso de la espera.",
+    "tunos": [26]
   },
   {
     "id": "2026-12-12-cena-navidena-5682",
@@ -173,7 +193,9 @@
     "thumb": "./galeria/thumbs/IMG_5682.jpg",
     "src": "./galeria/fotos/IMG_5682.jpg",
     "archivoDescarga": "tuna-wiener-2026-12-12-el-estadio-IMG_5682.jpg",
-    "tipo": "foto"
+    "tipo": "foto",
+    "descripcion": "De izquierda a derecha, el aspirante Vergüenza, el pardillo Hormiga y el pardillo Messi siendo parte de la fiesta y picardía. Sonrisas cómplices y guitarra en mano: el descaro sano de quienes ya sienten la música en la sangre.",
+    "tunos": [25, 24]
   },
   {
     "id": "2026-12-12-cena-navidena-5688",
@@ -189,7 +211,9 @@
     "thumb": "./galeria/thumbs/IMG_5688.jpg",
     "src": "./galeria/fotos/IMG_5688.jpg",
     "archivoDescarga": "tuna-wiener-2026-12-12-el-estadio-IMG_5688.jpg",
-    "tipo": "foto"
+    "tipo": "foto",
+    "descripcion": "Olaf y Phineas compartiendo el mismo calor de mesa, entre vasos y miradas cruzadas que hablan más que cualquier discurso. Dos piezas clave de una tarde que ninguno quería que terminara.",
+    "tunos": [17, 04]
   },
   {
     "id": "2026-12-12-cena-navidena-5691",
@@ -205,7 +229,9 @@
     "thumb": "./galeria/thumbs/IMG_5691.jpg",
     "src": "./galeria/fotos/IMG_5691.jpg",
     "archivoDescarga": "tuna-wiener-2026-12-12-el-estadio-IMG_5691.jpg",
-    "tipo": "foto"
+    "tipo": "foto",
+    "descripcion": "Jackie se entrega al canto de perfil, sin guardarse nada, con esa fe que convierte una letra del repertorio en confesión personal.",
+    "tunos": [23]
   },
   {
     "id": "2026-12-12-cena-navidena-5696",
@@ -221,7 +247,9 @@
     "thumb": "./galeria/thumbs/IMG_5696.jpg",
     "src": "./galeria/fotos/IMG_5696.jpg",
     "archivoDescarga": "tuna-wiener-2026-12-12-el-estadio-IMG_5696.jpg",
-    "tipo": "foto"
+    "tipo": "foto",
+    "descripcion": "En dos planos de la misma hermandad: arriba, el aspirante Vergüenza y el pardillo Hormiga disfrutando el momento; abajo, Nobita y Lo Tumbo sosteniendo el peso de la veteranía frente a los colores del bar.",
+    "tunos": [25, 14, 06]
   },
   {
     "id": "2026-12-12-cena-navidena-5698",
@@ -237,7 +265,9 @@
     "thumb": "./galeria/thumbs/IMG_5698.jpg",
     "src": "./galeria/fotos/IMG_5698.jpg",
     "archivoDescarga": "tuna-wiener-2026-12-12-el-estadio-IMG_5698.jpg",
-    "tipo": "foto"
+    "tipo": "foto",
+    "descripcion": "Jackie rompe la cuarta pared y señala directo a la cámara con media sonrisa pícara, como diciendo \"aquí estamos, y la tarde es nuestra\". A su izquierda, Lo Tumbo mantiene el pulso, y al fondo el pardillo Hormiga vigila la escena.",
+    "tunos": [23, 06, 25]
   },
   {
     "id": "2026-12-12-cena-navidena-5708",
@@ -253,7 +283,9 @@
     "thumb": "./galeria/thumbs/IMG_5708.jpg",
     "src": "./galeria/fotos/IMG_5708.jpg",
     "archivoDescarga": "tuna-wiener-2026-12-12-el-estadio-IMG_5708.jpg",
-    "tipo": "foto"
+    "tipo": "foto",
+    "descripcion": "Olaf se ríe hasta quedarse sin aire, transparente y sin guardarse nada: una carcajada tan limpia que desarma el cansancio de la tarde, aligera el pecho y confirma que, sin importar dónde caiga la ronda, siempre vale la pena volver a reunirnos.",
+    "tunos": [17]
   },
   {
     "id": "2026-12-12-cena-navidena-5712",
@@ -269,7 +301,9 @@
     "thumb": "./galeria/thumbs/IMG_5712.jpg",
     "src": "./galeria/fotos/IMG_5712.jpg",
     "archivoDescarga": "tuna-wiener-2026-12-12-el-estadio-IMG_5712.jpg",
-    "tipo": "foto"
+    "tipo": "foto",
+    "descripcion": "En fila cerrada, Nobita, Lo Tumbo y Jackie abren paso a Kbooms en primer plano. Una estampa apretada donde nadie sobra y cada quien le pone el hombro a la ronda.",
+    "tunos": [14, 06, 23, 22]
   },
   {
     "id": "2026-12-12-cena-navidena-5720",
@@ -285,7 +319,9 @@
     "thumb": "./galeria/thumbs/IMG_5720.jpg",
     "src": "./galeria/fotos/IMG_5720.jpg",
     "archivoDescarga": "tuna-wiener-2026-12-12-el-estadio-IMG_5720.jpg",
-    "tipo": "foto"
+    "tipo": "foto",
+    "descripcion": "Phineas clava la pose con el brazo en alto y una sonrisa directa al lente, cómplice y dueño del instante, con Olaf al lado sosteniendo el mismo brillo de la tarde.",
+    "tunos": [04, 17]
   },
   {
     "id": "2026-12-12-cena-navidena-5721",
@@ -301,23 +337,9 @@
     "thumb": "./galeria/thumbs/IMG_5721.jpg",
     "src": "./galeria/fotos/IMG_5721.jpg",
     "archivoDescarga": "tuna-wiener-2026-12-12-el-estadio-IMG_5721.jpg",
-    "tipo": "foto"
-  },
-  {
-    "id": "2026-12-12-cena-navidena-5723",
-    "fecha": "2026-12-12",
-    "hora": "16:23:19",
-    "horaInicio": "16:23",
-    "orden": 20,
-    "etiquetaFecha": "12 de diciembre de 2026 · 4:23 p. m.",
-    "anio": "2026",
-    "epoca": "2026",
-    "titulo": "Cena Navideña 12/12/26",
-    "lugar": "Bar El Estadio",
-    "thumb": "./galeria/thumbs/IMG_5723.jpg",
-    "src": "./galeria/fotos/IMG_5723.jpg",
-    "archivoDescarga": "tuna-wiener-2026-12-12-el-estadio-IMG_5723.jpg",
-    "tipo": "foto"
+    "tipo": "foto",
+    "descripcion": "Phineas, Químico y Nobita se enredan en la charla y la veteranía de la mesa; al margen, el aspirante Mowgli aguarda paciente. Es el rito silencioso del aprendiz: esperar su turno mientras absorbe el idioma secreto de la casa.",
+    "tunos": [04, 02, 14]
   },
   {
     "id": "2026-12-12-cena-navidena-5726",
@@ -333,7 +355,9 @@
     "thumb": "./galeria/thumbs/IMG_5726.jpg",
     "src": "./galeria/fotos/IMG_5726.jpg",
     "archivoDescarga": "tuna-wiener-2026-12-12-el-estadio-IMG_5726.jpg",
-    "tipo": "foto"
+    "tipo": "foto",
+    "descripcion": "Primer plano de Químico, con la mano en el mentón y esa media sonrisa pícara de quien está saboreando el chiste interno o tramando el siguiente brindis de la tarde.",
+    "tunos": [02]
   },
   {
     "id": "2026-12-12-cena-navidena-5731",
@@ -349,7 +373,9 @@
     "thumb": "./galeria/thumbs/IMG_5731.jpg",
     "src": "./galeria/fotos/IMG_5731.jpg",
     "archivoDescarga": "tuna-wiener-2026-12-12-el-estadio-IMG_5731.jpg",
-    "tipo": "foto"
+    "tipo": "foto",
+    "descripcion": "El pardillo Oso, guitarra en mano, sin sospechar que el calendario ya le tenía preparada su hora. Una calma limpia y desprevenida, de esas que solo cobran peso cuando la historia ya ocurrió.",
+    "tunos": [26]
   },
   {
     "id": "2026-12-12-cena-navidena-5735",
@@ -365,23 +391,9 @@
     "thumb": "./galeria/thumbs/IMG_5735.jpg",
     "src": "./galeria/fotos/IMG_5735.jpg",
     "archivoDescarga": "tuna-wiener-2026-12-12-el-estadio-IMG_5735.jpg",
-    "tipo": "foto"
-  },
-  {
-    "id": "2026-12-12-cena-navidena-5743",
-    "fecha": "2026-12-12",
-    "hora": "16:23:23",
-    "horaInicio": "16:23",
-    "orden": 24,
-    "etiquetaFecha": "12 de diciembre de 2026 · 4:23 p. m.",
-    "anio": "2026",
-    "epoca": "2026",
-    "titulo": "Cena Navideña 12/12/26",
-    "lugar": "Bar El Estadio",
-    "thumb": "./galeria/thumbs/IMG_5743.jpg",
-    "src": "./galeria/fotos/IMG_5743.jpg",
-    "archivoDescarga": "tuna-wiener-2026-12-12-el-estadio-IMG_5743.jpg",
-    "tipo": "foto"
+    "tipo": "foto",
+    "descripcion": "Olaf, Phineas, Frankenstein de pie y Químico cierran filas entre aplausos talvez como parte de una broma o marcando el compas de una cancion.",
+    "tunos": [17, 04, 13, 02]
   },
   {
     "id": "2026-12-12-cena-navidena-5745",
@@ -397,7 +409,9 @@
     "thumb": "./galeria/thumbs/IMG_5745.jpg",
     "src": "./galeria/fotos/IMG_5745.jpg",
     "archivoDescarga": "tuna-wiener-2026-12-12-el-estadio-IMG_5745.jpg",
-    "tipo": "foto"
+    "tipo": "foto",
+    "descripcion": "Frankenstein posa con brazos cruzados y sonrisa satisfecha detrás del regalo que los pardillos prepararon para los tunos en esta cena navideña.",
+    "tunos": [13]
   },
   {
     "id": "2026-12-12-cena-navidena-5753",
@@ -413,7 +427,9 @@
     "thumb": "./galeria/thumbs/IMG_5753.jpg",
     "src": "./galeria/fotos/IMG_5753.jpg",
     "archivoDescarga": "tuna-wiener-2026-12-12-el-estadio-IMG_5753.jpg",
-    "tipo": "foto"
+    "tipo": "foto",
+    "descripcion": "Otra postal del pardillo Oso sonriendo de perfil con la guitarra pegada al cuerpo, ajeno al giro que la beca terminaría dándole a su historia.",
+    "tunos": [26]
   },
   {
     "id": "2026-12-12-cena-navidena-5759-2",
@@ -429,7 +445,9 @@
     "thumb": "./galeria/thumbs/IMG_5759 (2).jpg",
     "src": "./galeria/fotos/IMG_5759 (2).jpg.jpeg",
     "archivoDescarga": "tuna-wiener-2026-12-12-el-estadio-IMG_5759-2.jpg",
-    "tipo": "foto"
+    "tipo": "foto",
+    "descripcion": "Olaf posa apoyado en la mesa, con la mirada serena y un punto de introspección en medio del jolgorio. Hasta en las tardes más ruidosas hay segundos en que uno se detiene a guardar el recuerdo.",
+    "tunos": [17]
   },
   {
     "id": "2026-12-12-cena-navidena-5767",
@@ -445,7 +463,9 @@
     "thumb": "./galeria/thumbs/IMG_5767.jpg",
     "src": "./galeria/fotos/IMG_5767.jpg",
     "archivoDescarga": "tuna-wiener-2026-12-12-el-estadio-IMG_5767.jpg",
-    "tipo": "foto"
+    "tipo": "foto",
+    "descripcion": "Químico se levanta cargando la beca como quien carga una historia pesada entre el cansancio de la tarde y el ruido de la mesa.",
+    "tunos": [04, 02, 06]
   },
   {
     "id": "2026-12-12-cena-navidena-5768",
@@ -461,7 +481,9 @@
     "thumb": "./galeria/thumbs/IMG_5768.jpg",
     "src": "./galeria/fotos/IMG_5768.jpg",
     "archivoDescarga": "tuna-wiener-2026-12-12-el-estadio-IMG_5768.jpg",
-    "tipo": "foto"
+    "tipo": "foto",
+    "descripcion": "Lo Tumbo en primer plano, con sus gafas moradas y aplomo inconfundible. Presencia de veterano que ya conoce todas las vueltas del bar y las noches largas.",
+    "tunos": [06]
   },
   {
     "id": "2026-12-12-cena-navidena-5779-2",
@@ -477,23 +499,9 @@
     "thumb": "./galeria/thumbs/IMG_5779 (2).jpg",
     "src": "./galeria/fotos/IMG_5779 (2).jpg.jpeg",
     "archivoDescarga": "tuna-wiener-2026-12-12-el-estadio-IMG_5779-2.jpg",
-    "tipo": "foto"
-  },
-  {
-    "id": "2026-12-12-cena-navidena-5791",
-    "fecha": "2026-12-12",
-    "hora": "16:23:30",
-    "horaInicio": "16:23",
-    "orden": 31,
-    "etiquetaFecha": "12 de diciembre de 2026 · 4:23 p. m.",
-    "anio": "2026",
-    "epoca": "2026",
-    "titulo": "Cena Navideña 12/12/26",
-    "lugar": "Bar El Estadio",
-    "thumb": "./galeria/thumbs/IMG_5791.jpg",
-    "src": "./galeria/fotos/IMG_5791.jpg",
-    "archivoDescarga": "tuna-wiener-2026-12-12-el-estadio-IMG_5791.jpg",
-    "tipo": "foto"
+    "tipo": "foto",
+    "descripcion": "Al frente, Frankenstein, Olaf y Phineas comparten momentos en la mesa; al fondo, el pardillo Oso conversa con Nobita.",
+    "tunos": [13, 17, 04, 26, 14]
   },
   {
     "id": "2026-12-12-cena-navidena-5817",
@@ -509,7 +517,9 @@
     "thumb": "./galeria/thumbs/IMG_5817.jpg",
     "src": "./galeria/fotos/IMG_5817.jpg",
     "archivoDescarga": "tuna-wiener-2026-12-12-el-estadio-IMG_5817.jpg",
-    "tipo": "foto"
+    "tipo": "foto",
+    "descripcion": "El pardillo Hormiga escuchando con cara de haber entendido todo, cuando en realidad no tenía ni idea de lo que la tuna le tenía guardado para después.",
+    "tunos": [25]
   },
   {
     "id": "2026-12-12-cena-navidena-5820",
@@ -525,7 +535,9 @@
     "thumb": "./galeria/thumbs/IMG_5820.jpg",
     "src": "./galeria/fotos/IMG_5820.jpg",
     "archivoDescarga": "tuna-wiener-2026-12-12-el-estadio-IMG_5820.jpg",
-    "tipo": "foto"
+    "tipo": "foto",
+    "descripcion": "Jackie en primer plano, tocando y cantando con la vista al cielo, entregado al instante.",
+    "tunos": [23]
   },
   {
     "id": "2026-12-12-cena-navidena-5851",
@@ -541,6 +553,8 @@
     "thumb": "./galeria/thumbs/IMG_5851.jpg",
     "src": "./galeria/fotos/IMG_5851.jpg",
     "archivoDescarga": "tuna-wiener-2026-12-12-el-estadio-IMG_5851.jpg",
-    "tipo": "foto"
+    "tipo": "foto",
+    "descripcion": "El pardillo Messi mirando la ronda desde la distancia corta con respeto y temple, ajeno por completo a que la tuna ya le tenía reservado su propio capítulo.",
+    "tunos": [24]
   }
 ]
