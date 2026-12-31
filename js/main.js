@@ -415,6 +415,31 @@ function escaparHtml(valor) {
     .replace(/'/g, '&#39;');
 }
 
+const MESES_ES = {
+  enero: '01', febrero: '02', marzo: '03', abril: '04', mayo: '05', junio: '06',
+  julio: '07', agosto: '08', septiembre: '09', setiembre: '09',
+  octubre: '10', noviembre: '11', diciembre: '12'
+};
+
+function formatearFechaScrubber(item, fechaLabel) {
+  const fechaIso = String(item?.fecha || '').trim();
+  const matchIso = fechaIso.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (matchIso) {
+    return `${matchIso[1]}-${matchIso[2]}-${matchIso[3]}`;
+  }
+
+  const texto = `${item?.anio || ''} ${fechaLabel || ''}`.toLowerCase();
+  const matchEs = texto.match(/(\d{1,2})\s+de\s+(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre)(?:\s+(?:de\s+)?(\d{4}))?/);
+  if (matchEs) {
+    const dd = matchEs[1].padStart(2, '0');
+    const mm = MESES_ES[matchEs[2]] || '00';
+    const yyyy = matchEs[3] || String(item?.anio || '').match(/\d{4}/)?.[0] || '';
+    return yyyy ? `${yyyy}-${mm}-${dd}` : `${mm}-${dd}`;
+  }
+
+  return fechaIso || fechaLabel || 'Sin fecha';
+}
+
 function normalizarRutaRelativa(ruta) {
   const limpia = String(ruta || '').trim().replace(/\\/g, '/');
   if (!limpia) return '';
@@ -698,8 +723,8 @@ function renderizarTimelineGaleria() {
 
   grupos.forEach((items, fechaLabel) => {
     const groupId = `grupo-galeria-${gIdx}`;
-    const anioLabel = items[0]?.anio || '';
-    scrubberHtml += `<button type="button" class="scrubber-node" data-target="${groupId}" onclick="irAGrupoGaleria('${groupId}')">${escaparHtml(anioLabel ? `${anioLabel} · ${fechaLabel}` : fechaLabel)}</button>`;
+    const fechaNum = formatearFechaScrubber(items[0], fechaLabel);
+    scrubberHtml += `<button type="button" class="scrubber-node" data-target="${groupId}" title="${escaparHtml(fechaLabel)}" onclick="irAGrupoGaleria('${groupId}')">${escaparHtml(fechaNum)}</button>`;
 
     const metaEvento = eventosMeta[fechaLabel] || eventosMeta[items[0]?.fecha] || {};
     const cancionesEvento = Array.isArray(metaEvento.canciones) ? metaEvento.canciones : (Array.isArray(items[0]?.canciones) ? items[0].canciones : []);
