@@ -1419,8 +1419,27 @@ body {
 
 /* Media Queries Responsivas (hasta 768px) */
 @media (max-width: 768px) {
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
   html {
     font-size: 88%;
+  }
+
+  .content-wrapper {
+    width: 100%;
+    max-width: 100% !important;
+    padding: 0 0.65rem;
+    margin: 0.75rem auto;
+  }
+
+  .section-card,
+  .hero-card {
+    padding: 1rem 0.85rem;
+    border-radius: 10px;
   }
 
   .tuna-logo {
@@ -1447,6 +1466,18 @@ body {
     gap: 4px;
   }
 
+  .galeria-header,
+  .galeria-filtros {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .galeria-search-input {
+    flex: 1 1 100%;
+    min-width: 0;
+    width: 100%;
+  }
+
   .galeria-layout {
     flex-direction: column;
   }
@@ -1454,10 +1485,18 @@ body {
   .galeria-scrubber {
     position: static;
     flex: none;
+    flex-wrap: nowrap;
     width: 100%;
     max-height: none;
     flex-direction: row;
     overflow-x: auto;
+    gap: 6px;
+    padding: 6px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .scrubber-node {
+    flex: 0 0 auto;
   }
 
   .lightbox-box.with-pergamino .lightbox-stage {
@@ -1534,8 +1573,21 @@ body {
   }
 
   .timeline-wrapper {
-    margin-left: 6px;
-    padding-left: 16px;
+    width: 100%;
+    min-width: 0;
+    margin-left: 2px;
+    padding-left: 12px;
+  }
+
+  .timeline-date-node {
+    max-width: 100%;
+    font-size: 0.82rem;
+    padding: 5px 10px;
+  }
+
+  .timeline-cards-grid {
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+    gap: 10px;
   }
 }
 
