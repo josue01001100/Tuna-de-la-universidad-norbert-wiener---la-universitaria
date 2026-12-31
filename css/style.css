@@ -695,7 +695,7 @@ body {
 .galeria-scrubber {
   position: sticky;
   top: 118px;
-  flex: 0 0 118px;
+  flex: 0 0 215px;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -711,14 +711,13 @@ body {
   background: transparent;
   border: 1px solid transparent;
   color: var(--text-muted);
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   text-align: left;
-  padding: 5px 8px;
+  padding: 6px 9px;
   border-radius: 6px;
   cursor: pointer;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  line-height: 1.25;
   transition: all 0.2s ease;
 }
 
@@ -1497,6 +1496,7 @@ body {
 
   .scrubber-node {
     flex: 0 0 auto;
+    white-space: nowrap;
   }
 
   .lightbox-box.with-pergamino .lightbox-stage {
